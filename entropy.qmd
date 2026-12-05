@@ -36,7 +36,10 @@ in *[Probability for Data Science](https://morrison-lab.github.io/pds/)*.
 
 {{< slidebreak >}}
 
-{{< include ids/_subfiles/_def-surprisal.qmd >}}
+<!-- def-surprisal keeps the old links to this page's surprisal definition working; the definition is in pds. -->
+[]{#def-surprisal}
+
+{{< include ids/_subfiles/_thm-surprisal-log-rarity.qmd >}}
 
 {{< slidebreak >}}
 
@@ -45,10 +48,6 @@ in *[Probability for Data Science](https://morrison-lab.github.io/pds/)*.
 {{< slidebreak >}}
 
 {{< include ids/_subfiles/_exm-surprisal-rarity-four.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include ids/_subfiles/_thm-surprisal-neg-log-prob.qmd >}}
 
 {{< slidebreak >}}
 

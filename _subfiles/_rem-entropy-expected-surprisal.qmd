@@ -15,8 +15,8 @@ $$
 \end{aligned}
 $$ {#eq-entropy-expected-surprisal}
 
-The second line is @thm-surprisal-neg-log-prob,
-and the third is the definition of [surprisal](#def-surprisal),
+The second line is the [definition of surprisal](https://morrison-lab.github.io/pds/entropy.html#def-surprisal),
+and the third is @thm-surprisal-log-rarity,
 so the entropy is also the expectation of the [logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm) of the [rarity](#def-rarity).
 
 So $\entropyf{X}$ is the average number of [bits](entropy.qmd#def-bit) (with base-2 [logarithms](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm))
