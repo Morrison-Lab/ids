@@ -336,15 +336,6 @@
    "external": false
   },
   {
-   "id": "ids/entropy#def-surprisal",
-   "site": "ids",
-   "page": "entropy",
-   "div": "def-surprisal",
-   "kind": "def",
-   "title": "Surprisal",
-   "external": false
-  },
-  {
    "id": "ids/entropy#lem-markov-chain-conditional-mutual-information",
    "site": "ids",
    "page": "entropy",
@@ -570,21 +561,21 @@
    "external": false
   },
   {
+   "id": "ids/entropy#thm-surprisal-log-rarity",
+   "site": "ids",
+   "page": "entropy",
+   "div": "thm-surprisal-log-rarity",
+   "kind": "thm",
+   "title": "Surprisal of a discrete value is the logarithm of the rarity",
+   "external": false
+  },
+  {
    "id": "ids/entropy#thm-surprisal-log-rarity-continuous",
    "site": "ids",
    "page": "entropy",
    "div": "thm-surprisal-log-rarity-continuous",
    "kind": "thm",
    "title": "Surprisal of a continuous value is the logarithm of the rarity",
-   "external": false
-  },
-  {
-   "id": "ids/entropy#thm-surprisal-neg-log-prob",
-   "site": "ids",
-   "page": "entropy",
-   "div": "thm-surprisal-neg-log-prob",
-   "kind": "thm",
-   "title": "Surprisal is the negative logarithm of the probability",
    "external": false
   },
   {
@@ -1348,6 +1339,16 @@
    "url": "https://morrison-lab.github.io/mds/optimization-convexity.html#cor-log-below-tangent"
   },
   {
+   "id": "pds/entropy#def-surprisal",
+   "site": "pds",
+   "page": "entropy",
+   "div": "def-surprisal",
+   "kind": "def",
+   "title": "surprisal",
+   "external": true,
+   "url": "https://morrison-lab.github.io/pds/entropy.html#def-surprisal"
+  },
+  {
    "id": "pds/expectation#def-cond-expectation",
    "site": "pds",
    "page": "expectation",
@@ -1929,10 +1930,6 @@
   ],
   [
    "ids/entropy#cor-surprisal-discrete-nonnegative",
-   "ids/entropy#def-surprisal"
-  ],
-  [
-   "ids/entropy#cor-surprisal-discrete-nonnegative",
    "mds/algebra-exponentials#def-logarithm"
   ],
   [
@@ -1954,10 +1951,6 @@
   [
    "ids/entropy#def-answer",
    "pds/random-variables#def-random-variable"
-  ],
-  [
-   "ids/entropy#def-bit",
-   "ids/entropy#def-surprisal"
   ],
   [
    "ids/entropy#def-bit",
@@ -2049,10 +2042,6 @@
   ],
   [
    "ids/entropy#def-joint-surprisal",
-   "ids/entropy#def-surprisal"
-  ],
-  [
-   "ids/entropy#def-joint-surprisal",
    "pds/random-variables#def-discrete-rv"
   ],
   [
@@ -2098,10 +2087,6 @@
   [
    "ids/entropy#def-n-gram-model",
    "pds/random-variables#def-discrete-rv"
-  ],
-  [
-   "ids/entropy#def-nat",
-   "ids/entropy#def-surprisal"
   ],
   [
    "ids/entropy#def-nat",
@@ -2262,22 +2247,6 @@
   [
    "ids/entropy#def-stationary-sequence",
    "pds/random-variables#def-joint-pmf"
-  ],
-  [
-   "ids/entropy#def-surprisal",
-   "ids/entropy#def-rarity"
-  ],
-  [
-   "ids/entropy#def-surprisal",
-   "mds/algebra-exponentials#def-logarithm"
-  ],
-  [
-   "ids/entropy#def-surprisal",
-   "pds/random-variables#def-discrete-rv"
-  ],
-  [
-   "ids/entropy#def-surprisal",
-   "pds/random-variables#def-realization"
   ],
   [
    "ids/entropy#lem-markov-chain-conditional-mutual-information",
@@ -2482,10 +2451,6 @@
   [
    "ids/entropy#thm-data-processing-inequality",
    "pds/expectation#def-entropy"
-  ],
-  [
-   "ids/entropy#thm-entropy-at-most-log-values",
-   "ids/entropy#def-surprisal"
   ],
   [
    "ids/entropy#thm-entropy-at-most-log-values",
@@ -2893,11 +2858,7 @@
   ],
   [
    "ids/entropy#thm-surprisal-log-half",
-   "ids/entropy#def-surprisal"
-  ],
-  [
-   "ids/entropy#thm-surprisal-log-half",
-   "ids/entropy#thm-surprisal-neg-log-prob"
+   "pds/entropy#def-surprisal"
   ],
   [
    "ids/entropy#thm-surprisal-log-half",
@@ -2908,12 +2869,28 @@
    "pds/random-variables#def-realization"
   ],
   [
-   "ids/entropy#thm-surprisal-log-rarity-continuous",
+   "ids/entropy#thm-surprisal-log-rarity",
    "ids/entropy#def-rarity"
   ],
   [
+   "ids/entropy#thm-surprisal-log-rarity",
+   "mds/algebra-exponentials#def-logarithm"
+  ],
+  [
+   "ids/entropy#thm-surprisal-log-rarity",
+   "pds/entropy#def-surprisal"
+  ],
+  [
+   "ids/entropy#thm-surprisal-log-rarity",
+   "pds/random-variables#def-discrete-rv"
+  ],
+  [
+   "ids/entropy#thm-surprisal-log-rarity",
+   "pds/random-variables#def-realization"
+  ],
+  [
    "ids/entropy#thm-surprisal-log-rarity-continuous",
-   "ids/entropy#def-surprisal"
+   "ids/entropy#def-rarity"
   ],
   [
    "ids/entropy#thm-surprisal-log-rarity-continuous",
@@ -2926,26 +2903,6 @@
   [
    "ids/entropy#thm-surprisal-log-rarity-continuous",
    "pds/random-variables#def-pdf"
-  ],
-  [
-   "ids/entropy#thm-surprisal-neg-log-prob",
-   "ids/entropy#def-surprisal"
-  ],
-  [
-   "ids/entropy#thm-surprisal-neg-log-prob",
-   "mds/algebra-exponentials#def-logarithm"
-  ],
-  [
-   "ids/entropy#thm-surprisal-neg-log-prob",
-   "pds/probability-basics#def-probability"
-  ],
-  [
-   "ids/entropy#thm-surprisal-neg-log-prob",
-   "pds/random-variables#def-discrete-rv"
-  ],
-  [
-   "ids/entropy#thm-surprisal-neg-log-prob",
-   "pds/random-variables#def-realization"
   ],
   [
    "ids/entropy#thm-twice-mutual-information",
@@ -3369,10 +3326,6 @@
   ],
   [
    "ids/minimum-description-length#def-two-part-description-length",
-   "ids/entropy#def-surprisal"
-  ],
-  [
-   "ids/minimum-description-length#def-two-part-description-length",
    "ids/huffman-codes#def-prefix-code"
   ],
   [
@@ -3382,10 +3335,6 @@
   [
    "ids/minimum-description-length#def-two-part-description-length",
    "pds/probability-basics#def-probability"
-  ],
-  [
-   "ids/minimum-description-length#thm-minimum-description-length-maximum-likelihood",
-   "ids/entropy#def-surprisal"
   ],
   [
    "ids/minimum-description-length#thm-minimum-description-length-maximum-likelihood",
