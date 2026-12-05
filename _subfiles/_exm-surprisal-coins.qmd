@@ -18,7 +18,7 @@ k
 \end{aligned}
 $$ {#eq-surprisal-coins}
 
-which, by the [definition of surprisal](https://morrison-lab.github.io/pds/entropy.html#def-surprisal), is the surprisal of any one of them, in [bits](#def-bit).
+which, by the [definition of surprisal](https://morrison-lab.github.io/pds/entropy.html#def-surprisal), is the [surprisal](https://morrison-lab.github.io/pds/entropy.html#def-surprisal) of any one of them, in [bits](#def-bit).
 
 Ten tosses that all land heads have probability $2^{-10}$, so
 

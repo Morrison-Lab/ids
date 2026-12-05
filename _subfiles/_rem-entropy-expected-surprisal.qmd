@@ -15,7 +15,7 @@ $$
 \end{aligned}
 $$ {#eq-entropy-expected-surprisal}
 
-The second line is the definition of [surprisal](https://morrison-lab.github.io/pds/entropy.html#def-surprisal),
+The second line is the [definition of surprisal](https://morrison-lab.github.io/pds/entropy.html#def-surprisal),
 and the third is @thm-surprisal-log-rarity,
 so the entropy is also the expectation of the [logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm) of the [rarity](#def-rarity).
 
