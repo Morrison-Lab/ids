@@ -31,6 +31,6 @@ $$
 $$ {#eq-thm-surprisal-log-half-3}
 
 The step from the third to the fourth line is the change of base formula with $b = 2$,
-and the last step is @thm-surprisal-neg-log-prob.
+and the last step is the [definition of surprisal](https://morrison-lab.github.io/pds/entropy.html#def-surprisal).
 
 :::
