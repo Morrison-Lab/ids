@@ -30,7 +30,13 @@ jobs:
       # This repo has a DESCRIPTION for lintr and tooling, but pages do not
       # call its functions, and the old workflow never installed it.
       install-package: false
-      apt-packages: ''
+      # rsvg-convert, which Pandoc needs to put SVG figures in the Word files.
+      apt-packages: librsvg2-bin
+      # Pandoc cannot convert \vecf (\smash, \raise, \hbox) to Word math, so
+      # every under-tilde vector prints as TeX in the Word files. Tolerated
+      # until the macro gets a Word form (ids#216); other warnings still fail.
+      allow-render-warnings: |
+        Could not convert TeX math .*\\smash
       setup-chrome: false
       # PDF handouts are part of the default render below, so TinyTeX is always needed.
       tinytex: true
