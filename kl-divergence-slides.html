@@ -7,16 +7,15 @@
 <link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
 <link href="site_libs/quarto-html/light-border.css" rel="stylesheet">
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
-<link href="site_libs/quarto-contrib/code-language-labels-1.0.2/code-language-labels.css" rel="stylesheet"><meta charset="utf-8">
-  <meta name="generator" content="quarto-1.11.9">
-
-  <title>Information Theory for Data Science – KL divergence and maximum likelihood</title>
-  <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <link rel="stylesheet" href="site_libs/revealjs/dist/reset.css">
-  <link rel="stylesheet" href="site_libs/revealjs/dist/reveal.css">
-  <style>
+<link href="site_libs/quarto-contrib/code-language-labels-1.0.2/code-language-labels.css" rel="stylesheet"><meta charset="UTF-8">
+<meta name="generator" content="quarto-1.11.9">
+<title>Information Theory for Data Science – KL divergence and maximum likelihood</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="stylesheet" href="site_libs/revealjs/dist/reset.css">
+<link rel="stylesheet" href="site_libs/revealjs/dist/reveal.css">
+<style>
     /* Default styles provided by pandoc.
     ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
     */
@@ -120,12 +119,12 @@
     div.csl-indent {
       margin-left: 2em;
     }  </style>
-  <link rel="stylesheet" href="site_libs/revealjs/dist/theme/quarto-2f864dea3a88ad6a30a035ab8c618cbd.css">
-  <link href="site_libs/revealjs/plugin/quarto-line-highlight/line-highlight.css" rel="stylesheet">
-  <link href="site_libs/revealjs/plugin/reveal-menu/menu.css" rel="stylesheet">
-  <link href="site_libs/revealjs/plugin/reveal-menu/quarto-menu.css" rel="stylesheet">
-  <link href="site_libs/revealjs/plugin/quarto-support/footer.css" rel="stylesheet">
-  <style type="text/css">
+<link rel="stylesheet" href="site_libs/revealjs/dist/theme/quarto-2f864dea3a88ad6a30a035ab8c618cbd.css">
+<link href="site_libs/revealjs/plugin/quarto-line-highlight/line-highlight.css" rel="stylesheet">
+<link href="site_libs/revealjs/plugin/reveal-menu/menu.css" rel="stylesheet">
+<link href="site_libs/revealjs/plugin/reveal-menu/quarto-menu.css" rel="stylesheet">
+<link href="site_libs/revealjs/plugin/quarto-support/footer.css" rel="stylesheet">
+<style type="text/css">
     .reveal div.sourceCode {
       margin: 0;
       overflow: auto;
@@ -213,7 +212,7 @@
       margin-right: 0; 
     }
   </style>
-  <!--
+<!--
     Colour-theme dropdown for the qwt revealjs format: Light, Off-white,
     Parchment, Dark. Pulled into every slide deck via the `include-in-header`
     entry in the `revealjs:` block of `_quarto-website.yml`. Pairs with
@@ -224,8 +223,7 @@
     "mln-theme", the key the website's theme dropdown (theme-picker.html) uses,
     so it carries across the site and the decks. First-time visitors get
     Dark if their system prefers it, and Off-white otherwise.
-  -->
-  <style>
+  --><style>
     #qwt-theme-select {
       position: fixed;
       bottom: 8px;
@@ -254,7 +252,7 @@
     }
     @media print { #qwt-theme-select { display: none; } }
   </style>
-  <script>
+<script>
   (function () {
     "use strict";
     var KEY = "mln-theme";
@@ -318,28 +316,22 @@
       init();
     }
   })();
-  </script>
-  <link href="site_libs/pagedtable-1.1/css/pagedtable.css" rel="stylesheet">
-  <script src="site_libs/pagedtable-1.1/js/pagedtable.js"></script>
+  </script><link href="site_libs/pagedtable-1.1/css/pagedtable.css" rel="stylesheet">
+<script src="site_libs/pagedtable-1.1/js/pagedtable.js"></script>
 </head>
 <body class="quarto-light">
   <div class="reveal">
     <div class="slides">
 
-<section id="title-slide" class="quarto-title-block center">
-  <h1 class="title">KL divergence and maximum likelihood</h1>
+<section id="title-slide" class="quarto-title-block center"><h1 class="title">KL divergence and maximum likelihood</h1>
 
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-07 13:14:33 (PST)</p>
-</section>
-<section class="slide level2">
-
-<p>The <a href="https://morrison-lab.github.io/pds/expectation.html#def-kl-divergence">Kullback–Leibler divergence</a> of one model from another is the number of <a href="./entropy.html#def-bit">bits</a> per value that a code built for the model wastes, by the <a href="./source-coding.html#thm-cross-entropy-decomposition">cross-entropy decomposition</a>. This page applies that to data, and shows that the model a <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle">maximum likelihood estimate</a> picks is the model with the least waste.</p>
-</section>
-<section id="sec-maximum-likelihood-kl" class="slide level2" data-number="1">
-<h2><span class="header-section-number">1</span> Maximum likelihood</h2>
+  <p class="date">Last modified: 2026-12-09 13:22:54 (PST)</p>
+</section><section class="slide level2"><p>The <a href="https://morrison-lab.github.io/pds/expectation.html#def-kl-divergence">Kullback–Leibler divergence</a> of one model from another is the number of <a href="./entropy.html#def-bit">bits</a> per value that a code built for the model wastes, by the <a href="./source-coding.html#thm-cross-entropy-decomposition">cross-entropy decomposition</a>. This page applies that to data, and shows that the model a <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle">maximum likelihood estimate</a> picks is the model with the least waste.</p>
+</section><section id="sec-maximum-likelihood-kl" class="slide level2" data-number="1"><h2>
+<span class="header-section-number">1</span> Maximum likelihood</h2>
 <!-- No slidebreak here: the heading shares its slide with the thm-maximum-likelihood-kl-divergence div. -->
 <div id="thm-maximum-likelihood-kl-divergence" class="theorem">
 <p><span class="theorem-title"><strong>Theorem 1 (Maximum likelihood minimizes the divergence from the data)</strong></span> Let <span class="math inline">\(x_1, \ldots, x_n\)</span> be data, and let <span class="math inline">\(\mathop{\hat{\mathbb{p}}}\nolimits\)</span> be their <a href="https://morrison-lab.github.io/sds/nonparametric-models.html#def-empirical-distribution">empirical distribution</a>. Let <span class="math inline">\(q_\theta\)</span> be <a href="https://morrison-lab.github.io/pds/random-variables.html#def-pmf">probability mass functions</a> with <span class="math inline">\(q_\theta(v) &gt; 0\)</span> wherever <span class="math inline">\(\mathop{\hat{\mathbb{p}}}\nolimits(v) &gt; 0\)</span>, for parameter values <span class="math inline">\(\theta\)</span>. Then <span class="math inline">\(\theta\)</span> maximizes the <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-lik">likelihood</a> <span class="math inline">\(\prod_{i=1}^n q_\theta(x_i)\)</span> exactly when it minimizes the <a href="https://morrison-lab.github.io/pds/expectation.html#def-kl-divergence">Kullback–Leibler divergence</a> <span class="math inline">\({{D_{\mathrm{KL}}}\mathopen{}\left(\mathop{\hat{\mathbb{p}}}\nolimits \,\Vert\, q_\theta\right)\mathclose{}}\)</span>.</p>
@@ -354,17 +346,12 @@
 <p><span id="eq-thm-maximum-likelihood-kl-divergence-3"><span class="math display">\[-{\mathbb{H}\mathopen{}\left(\mathop{\hat{\mathbb{p}}}\nolimits, q_\theta\right)\mathclose{}} = -{\mathbb{H}\mathopen{}\left(\mathop{\hat{\mathbb{p}}}\nolimits\right)\mathclose{}} - {{D_{\mathrm{KL}}}\mathopen{}\left(\mathop{\hat{\mathbb{p}}}\nolimits \,\Vert\, q_\theta\right)\mathclose{}}. \tag{3}\]</span></span></p>
 <p>The entropy <span class="math inline">\({\mathbb{H}\mathopen{}\left(\mathop{\hat{\mathbb{p}}}\nolimits\right)\mathclose{}}\)</span> does not depend on <span class="math inline">\(\theta\)</span>. So <span class="math inline">\(\theta\)</span> maximizes the average log-likelihood exactly when it minimizes <span class="math inline">\({{D_{\mathrm{KL}}}\mathopen{}\left(\mathop{\hat{\mathbb{p}}}\nolimits \,\Vert\, q_\theta\right)\mathclose{}}\)</span>. The <a href="https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm">logarithm</a> increases, and dividing by <span class="math inline">\(n\)</span> keeps the order, so <span class="math inline">\(\theta\)</span> maximizes the average log-likelihood exactly when it maximizes the <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-lik">likelihood</a>.</p>
 </div>
-</section>
-<section class="slide level2">
-
-<div id="exm-maximum-likelihood-kl-divergence" class="theorem example">
+</section><section class="slide level2"><div id="exm-maximum-likelihood-kl-divergence" class="theorem example">
 <p><span class="theorem-title"><strong>Example 1 (The divergence from the data for coin flips)</strong></span> &nbsp;</p>
 <!-- no-figure: the example is a table of divergences -->
 <p>A coin is flipped <span class="math inline">\(100\)</span> times, and it lands heads <span class="math inline">\(70\)</span> times. The chunk below follows <a href="#/thm-maximum-likelihood-kl-divergence" class="quarto-xref">Theorem&nbsp;1</a> for the <a href="https://morrison-lab.github.io/pds/random-variables.html#def-bernoulli">Bernoulli</a> models with the <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability">probability</a> of heads <span class="math inline">\(0.1, 0.2, \ldots, 0.9\)</span>. It prints the divergence of each model from the <a href="https://morrison-lab.github.io/sds/nonparametric-models.html#def-empirical-distribution">empirical distribution</a>, the average <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik">log-likelihood</a>, and minus the <a href="https://morrison-lab.github.io/pds/expectation.html#def-entropy">entropy</a> of the empirical distribution minus the divergence.</p>
 <div class="cell">
-<details class="code-fold">
-<summary>[Code]</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a aria-label="1"></a>n_flips <span class="ot">&lt;-</span> <span class="dv">100</span></span>
+<details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a aria-label="1"></a>n_flips <span class="ot">&lt;-</span> <span class="dv">100</span></span>
 <span id="cb1-2"><a aria-label="2"></a>n_heads <span class="ot">&lt;-</span> <span class="dv">70</span></span>
 <span id="cb1-3"><a aria-label="3"></a>empirical <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="at">tails =</span> n_flips <span class="sc">-</span> n_heads, <span class="at">heads =</span> n_heads) <span class="sc">/</span> n_flips</span>
 <span id="cb1-4"><a aria-label="4"></a>success_prob <span class="ot">&lt;-</span> <span class="fu">seq</span>(<span class="fl">0.1</span>, <span class="fl">0.9</span>, <span class="at">by =</span> <span class="fl">0.1</span>)</span>
@@ -383,8 +370,7 @@
 <span id="cb1-17"><a aria-label="17"></a>  <span class="at">avg_loglik =</span> <span class="fu">round</span>(avg_loglik, <span class="dv">4</span>),</span>
 <span id="cb1-18"><a aria-label="18"></a>  <span class="at">decomposition =</span> <span class="fu">round</span>(decomposition, <span class="dv">4</span>)</span>
 <span id="cb1-19"><a aria-label="19"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</details>
-<div class="cell-output-display">
+</details><div class="cell-output-display">
 <div data-pagedtable="false">
   <script data-pagedtable-source="" type="application/json">
 {"columns":[{"label":["success_prob"],"name":[1],"type":["dbl"],"align":["right"]},{"label":["divergence"],"name":[2],"type":["dbl"],"align":["right"]},{"label":["avg_loglik"],"name":[3],"type":["dbl"],"align":["right"]},{"label":["decomposition"],"name":[4],"type":["dbl"],"align":["right"]}],"data":[{"1":"0.1","2":"1.4897","3":"-2.3710","4":"-2.3710"},{"1":"0.2","2":"0.8406","3":"-1.7219","4":"-1.7219"},{"1":"0.3","2":"0.4890","3":"-1.3702","4":"-1.3702"},{"1":"0.4","2":"0.2651","3":"-1.1464","4":"-1.1464"},{"1":"0.5","2":"0.1187","3":"-1.0000","4":"-1.0000"},{"1":"0.6","2":"0.0312","3":"-0.9125","4":"-0.9125"},{"1":"0.7","2":"0.0000","3":"-0.8813","4":"-0.8813"},{"1":"0.8","2":"0.0406","3":"-0.9219","4":"-0.9219"},{"1":"0.9","2":"0.2217","3":"-1.1030","4":"-1.1030"}],"options":{"columns":{"min":{},"max":[10]},"rows":{"min":[10],"max":[10]},"pages":{}}}
@@ -394,15 +380,10 @@
 </div>
 <p>The last two columns agree, as the proof says. The divergence is smallest, at <span class="math inline">\(0\)</span> <a href="./entropy.html#def-bit">bits</a>, and the average log-likelihood is largest for the model with probability of heads <span class="math inline">\(0.7\)</span>, which is the fraction of heads in the data, so that model is the empirical distribution.</p>
 </div>
-</section>
-<section class="slide level2">
-
-<div id="rem-maximum-likelihood-kl-divergence-loss" class="proof remark">
+</section><section class="slide level2"><div id="rem-maximum-likelihood-kl-divergence-loss" class="proof remark">
 <p><span class="proof-title"><em>Remark 1</em> (One labeled example). </span>For a single labeled example, <span class="math inline">\(n = 1\)</span>, and the <a href="https://morrison-lab.github.io/sds/nonparametric-models.html#def-empirical-distribution">empirical distribution</a> puts all its mass on the observed label. Then <a href="#/thm-maximum-likelihood-kl-divergence" class="quarto-xref">Theorem&nbsp;1</a> says that the model with the largest <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability">probability</a> for that label is the model with the smallest divergence from it. That is the case that <a href="./source-coding.html#rem-cross-entropy-loss">the cross-entropy loss remark</a> describes.</p>
 </div>
-</section>
-<section id="references" class="slide level2 unnumbered smaller scrollable">
-<h2>References</h2>
+</section><section id="references" class="slide level2 unnumbered smaller scrollable"><h2>References</h2>
 <div id="refs" role="list">
 
 </div>
@@ -681,9 +662,7 @@ window.addEventListener("load", function () {
   revealEquationHashTarget();
 });
 window.addEventListener("hashchange", revealEquationHashTarget);
-</script>
-
-<script>
+</script><script>
 (function () {
   var css = [
     "#revealjs-html-link {",
@@ -797,33 +776,15 @@ window.addEventListener("hashchange", revealEquationHashTarget);
     initRevealJsHtmlLink();
   }
 })();
-</script>
-
-</section>
-    </div>
+</script></section>
+</div>
   <div class="quarto-auto-generated-content" style="display: none;">
 <div class="footer footer-default">
 
 </div>
 </div></div>
 
-  <script>window.backupDefine = window.define; window.define = undefined;</script>
-  <script src="site_libs/revealjs/dist/reveal.js"></script>
-  <!-- reveal.js plugins -->
-  <script src="site_libs/revealjs/plugin/quarto-line-highlight/line-highlight.js"></script>
-  <script src="site_libs/revealjs/plugin/pdf-export/pdfexport.js"></script>
-  <script src="site_libs/revealjs/plugin/reveal-menu/menu.js"></script>
-  <script src="site_libs/revealjs/plugin/reveal-menu/quarto-menu.js"></script>
-  <script src="site_libs/revealjs/plugin/quarto-support/support.js"></script>
-  
-
-  <script src="site_libs/revealjs/plugin/notes/notes.js"></script>
-  <script src="site_libs/revealjs/plugin/search/search.js"></script>
-  <script src="site_libs/revealjs/plugin/zoom/zoom.js"></script>
-  <script src="site_libs/revealjs/plugin/math/math.js"></script>
-  <script>window.define = window.backupDefine; window.backupDefine = undefined;</script>
-
-  <script>
+  <script>window.backupDefine = window.define; window.define = undefined;</script><script src="site_libs/revealjs/dist/reveal.js"></script><!-- reveal.js plugins --><script src="site_libs/revealjs/plugin/quarto-line-highlight/line-highlight.js"></script><script src="site_libs/revealjs/plugin/pdf-export/pdfexport.js"></script><script src="site_libs/revealjs/plugin/reveal-menu/menu.js"></script><script src="site_libs/revealjs/plugin/reveal-menu/quarto-menu.js"></script><script src="site_libs/revealjs/plugin/quarto-support/support.js"></script><script src="site_libs/revealjs/plugin/notes/notes.js"></script><script src="site_libs/revealjs/plugin/search/search.js"></script><script src="site_libs/revealjs/plugin/zoom/zoom.js"></script><script src="site_libs/revealjs/plugin/math/math.js"></script><script>window.define = window.backupDefine; window.backupDefine = undefined;</script><script>
 
       // Full list of configuration options available at:
       // https://revealjs.com/config/
@@ -1014,8 +975,7 @@ window.addEventListener("hashchange", revealEquationHashTarget);
           RevealZoom
         ]
       });
-    </script>
-    <script>
+    </script><script>
     // Put each folded code cell inside the tab it belongs to.
     // Quarto hoists the `details.code-fold` of a cross-referenced figure out of the figure,
     // so an R and a Python tab end up with their folds stacked above the whole figure.
@@ -1059,8 +1019,7 @@ window.addEventListener("hashchange", revealEquationHashTarget);
         panes[index].insertBefore(fold, panes[index].firstChild);
       });
     });
-    </script>
-    <script id="quarto-html-after-body" type="application/javascript">
+    </script><script id="quarto-html-after-body" type="application/javascript">
       window.document.addEventListener("DOMContentLoaded", function (event) {
         const tabsets =  window.document.querySelectorAll(".panel-tabset-tabby")
         tabsets.forEach(function(tabset) {
@@ -1291,6 +1250,6 @@ window.addEventListener("hashchange", revealEquationHashTarget);
         }
       });
       </script>
-    
+
 
 </body></html>

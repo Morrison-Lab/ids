@@ -7,16 +7,15 @@
 <link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
 <link href="site_libs/quarto-html/light-border.css" rel="stylesheet">
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
-<link href="site_libs/quarto-contrib/code-language-labels-1.0.2/code-language-labels.css" rel="stylesheet"><meta charset="utf-8">
-  <meta name="generator" content="quarto-1.11.9">
-
-  <title>Information Theory for Data Science – Minimum description length</title>
-  <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <link rel="stylesheet" href="site_libs/revealjs/dist/reset.css">
-  <link rel="stylesheet" href="site_libs/revealjs/dist/reveal.css">
-  <style>
+<link href="site_libs/quarto-contrib/code-language-labels-1.0.2/code-language-labels.css" rel="stylesheet"><meta charset="UTF-8">
+<meta name="generator" content="quarto-1.11.9">
+<title>Information Theory for Data Science – Minimum description length</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="stylesheet" href="site_libs/revealjs/dist/reset.css">
+<link rel="stylesheet" href="site_libs/revealjs/dist/reveal.css">
+<style>
     /* Default styles provided by pandoc.
     ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
     */
@@ -120,12 +119,12 @@
     div.csl-indent {
       margin-left: 2em;
     }  </style>
-  <link rel="stylesheet" href="site_libs/revealjs/dist/theme/quarto-2f864dea3a88ad6a30a035ab8c618cbd.css">
-  <link href="site_libs/revealjs/plugin/quarto-line-highlight/line-highlight.css" rel="stylesheet">
-  <link href="site_libs/revealjs/plugin/reveal-menu/menu.css" rel="stylesheet">
-  <link href="site_libs/revealjs/plugin/reveal-menu/quarto-menu.css" rel="stylesheet">
-  <link href="site_libs/revealjs/plugin/quarto-support/footer.css" rel="stylesheet">
-  <style type="text/css">
+<link rel="stylesheet" href="site_libs/revealjs/dist/theme/quarto-2f864dea3a88ad6a30a035ab8c618cbd.css">
+<link href="site_libs/revealjs/plugin/quarto-line-highlight/line-highlight.css" rel="stylesheet">
+<link href="site_libs/revealjs/plugin/reveal-menu/menu.css" rel="stylesheet">
+<link href="site_libs/revealjs/plugin/reveal-menu/quarto-menu.css" rel="stylesheet">
+<link href="site_libs/revealjs/plugin/quarto-support/footer.css" rel="stylesheet">
+<style type="text/css">
     .reveal div.sourceCode {
       margin: 0;
       overflow: auto;
@@ -213,7 +212,7 @@
       margin-right: 0; 
     }
   </style>
-  <!--
+<!--
     Colour-theme dropdown for the qwt revealjs format: Light, Off-white,
     Parchment, Dark. Pulled into every slide deck via the `include-in-header`
     entry in the `revealjs:` block of `_quarto-website.yml`. Pairs with
@@ -224,8 +223,7 @@
     "mln-theme", the key the website's theme dropdown (theme-picker.html) uses,
     so it carries across the site and the decks. First-time visitors get
     Dark if their system prefers it, and Off-white otherwise.
-  -->
-  <style>
+  --><style>
     #qwt-theme-select {
       position: fixed;
       bottom: 8px;
@@ -254,7 +252,7 @@
     }
     @media print { #qwt-theme-select { display: none; } }
   </style>
-  <script>
+<script>
   (function () {
     "use strict";
     var KEY = "mln-theme";
@@ -318,28 +316,22 @@
       init();
     }
   })();
-  </script>
-  <link href="site_libs/pagedtable-1.1/css/pagedtable.css" rel="stylesheet">
-  <script src="site_libs/pagedtable-1.1/js/pagedtable.js"></script>
+  </script><link href="site_libs/pagedtable-1.1/css/pagedtable.css" rel="stylesheet">
+<script src="site_libs/pagedtable-1.1/js/pagedtable.js"></script>
 </head>
 <body class="quarto-light">
   <div class="reveal">
     <div class="slides">
 
-<section id="title-slide" class="quarto-title-block center">
-  <h1 class="title">Minimum description length</h1>
+<section id="title-slide" class="quarto-title-block center"><h1 class="title">Minimum description length</h1>
 
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-07 13:14:33 (PST)</p>
-</section>
-<section class="slide level2">
-
-<p>A model that fits the data well gives the data a short <a href="./source-coding.html#def-code">code</a>, but a model that is itself long to describe costs <a href="./entropy.html#def-bit">bits</a> of its own. This page counts both costs in bits, and chooses the model that makes the sum shortest.</p>
-</section>
-<section id="sec-description-length" class="slide level2" data-number="1">
-<h2><span class="header-section-number">1</span> Description length</h2>
+  <p class="date">Last modified: 2026-12-09 13:22:54 (PST)</p>
+</section><section class="slide level2"><p>A model that fits the data well gives the data a short <a href="./source-coding.html#def-code">code</a>, but a model that is itself long to describe costs <a href="./entropy.html#def-bit">bits</a> of its own. This page counts both costs in bits, and chooses the model that makes the sum shortest.</p>
+</section><section id="sec-description-length" class="slide level2" data-number="1"><h2>
+<span class="header-section-number">1</span> Description length</h2>
 <!-- No slidebreak here: the heading shares its slide with the def-two-part-description-length div. -->
 <div id="def-two-part-description-length" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 1 (Two-part description length)</strong></span> Let <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\)</span> be data, and let <span class="math inline">\(p_1, \ldots, p_m\)</span> be models, each of which gives <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\)</span> a <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability">probability</a> <span class="math inline">\(p_j(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\)</span>. Let a <a href="./huffman-codes.html#def-prefix-code">prefix code</a> on the models give each model <span class="math inline">\(p_j\)</span> a codeword of <span class="math inline">\({\ell\mathopen{}\left(p_j\right)\mathclose{}}\)</span> <a href="./entropy.html#def-bit">bits</a>.</p>
@@ -347,17 +339,12 @@
 <p><span id="eq-def-two-part-description-length"><span class="math display">\[{\ell\mathopen{}\left(p_j\right)\mathclose{}} + {\mathbb{s}_{p_j}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}. \tag{1}\]</span></span></p>
 <p>The first part is the length of the codeword that names the model. The second part is the <a href="./entropy.html#def-surprisal">surprisal</a> <span class="math inline">\(\log_2 \frac{1}{p_j(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})}\)</span> of <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\)</span> under the model, which is the length in bits of a <a href="./source-coding.html#def-code">code</a> for <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\)</span> built from the model.</p>
 </div>
-</section>
-<section class="slide level2">
-
-<div id="exm-two-part-description-length" class="theorem example">
+</section><section class="slide level2"><div id="exm-two-part-description-length" class="theorem example">
 <p><span class="theorem-title"><strong>Example 1 (The two-part description lengths of coin flips)</strong></span> &nbsp;</p>
 <!-- no-figure: the example is a table of description lengths -->
 <p>A coin is flipped <span class="math inline">\(100\)</span> times, and it lands heads <span class="math inline">\(70\)</span> times. The chunk below follows <a href="#/def-two-part-description-length" class="quarto-xref">Definition&nbsp;1</a> with nine models, the <a href="https://morrison-lab.github.io/pds/random-variables.html#def-bernoulli">Bernoulli</a> models with the <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability">probability</a> of heads <span class="math inline">\(0.1, 0.2, \ldots, 0.9\)</span>. It gives each model a codeword of the same length, and it prints the two parts and their sum for each model.</p>
 <div class="cell">
-<details class="code-fold">
-<summary>[Code]</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a aria-label="1"></a>n_flips <span class="ot">&lt;-</span> <span class="dv">100</span></span>
+<details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a aria-label="1"></a>n_flips <span class="ot">&lt;-</span> <span class="dv">100</span></span>
 <span id="cb1-2"><a aria-label="2"></a>n_heads <span class="ot">&lt;-</span> <span class="dv">70</span></span>
 <span id="cb1-3"><a aria-label="3"></a>success_prob <span class="ot">&lt;-</span> <span class="fu">seq</span>(<span class="fl">0.1</span>, <span class="fl">0.9</span>, <span class="at">by =</span> <span class="fl">0.1</span>)</span>
 <span id="cb1-4"><a aria-label="4"></a>model_bits <span class="ot">&lt;-</span> <span class="fu">log2</span>(<span class="fu">length</span>(success_prob))</span>
@@ -366,8 +353,7 @@
 <span id="cb1-7"><a aria-label="7"></a>data_bits <span class="ot">&lt;-</span> <span class="sc">-</span>(heads_bits <span class="sc">+</span> tails_bits)</span>
 <span id="cb1-8"><a aria-label="8"></a>total_bits <span class="ot">&lt;-</span> model_bits <span class="sc">+</span> data_bits</span>
 <span id="cb1-9"><a aria-label="9"></a><span class="fu">data.frame</span>(success_prob, model_bits, data_bits, total_bits)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</details>
-<div class="cell-output-display">
+</details><div class="cell-output-display">
 <div data-pagedtable="false">
   <script data-pagedtable-source="" type="application/json">
 {"columns":[{"label":["success_prob"],"name":[1],"type":["dbl"],"align":["right"]},{"label":["model_bits"],"name":[2],"type":["dbl"],"align":["right"]},{"label":["data_bits"],"name":[3],"type":["dbl"],"align":["right"]},{"label":["total_bits"],"name":[4],"type":["dbl"],"align":["right"]}],"data":[{"1":"0.1","2":"3.169925","3":"237.09506","4":"240.26498"},{"1":"0.2","2":"3.169925","3":"172.19281","4":"175.36273"},{"1":"0.3","2":"3.169925","3":"137.02479","4":"140.19471"},{"1":"0.4","2":"3.169925","3":"114.64393","4":"117.81386"},{"1":"0.5","2":"3.169925","3":"100.00000","4":"103.16993"},{"1":"0.6","2":"3.169925","3":"91.24543","4":"94.41536"},{"1":"0.7","2":"3.169925","3":"88.12909","4":"91.29901"},{"1":"0.8","2":"3.169925","3":"92.19281","4":"95.36273"},{"1":"0.9","2":"3.169925","3":"110.29806","4":"113.46798"}],"options":{"columns":{"min":{},"max":[10]},"rows":{"min":[10],"max":[10]},"pages":{}}}
@@ -377,23 +363,15 @@
 </div>
 <p>Each model takes <span class="math inline">\(3.17\)</span> <a href="./entropy.html#def-bit">bits</a> to name, because nine equally long codewords need <span class="math inline">\(\log_2 9\)</span> bits. The data part is smallest, at <span class="math inline">\(88.1\)</span> bits, for the model with probability of heads <span class="math inline">\(0.7\)</span>.</p>
 </div>
-</section>
-<section class="slide level2">
-
-<div id="def-minimum-description-length" class="theorem definition">
+</section><section class="slide level2"><div id="def-minimum-description-length" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 2 (Minimum description length principle)</strong></span> Given data <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\)</span> and models <span class="math inline">\(p_1, \ldots, p_m\)</span>, the <strong>minimum description length principle</strong> chooses the model with the smallest <a href="#/def-two-part-description-length">two-part description length</a> of <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\)</span>. The models may have codewords of different lengths.</p>
 </div>
-</section>
-<section class="slide level2">
-
-<div id="exm-minimum-description-length" class="theorem example">
+</section><section class="slide level2"><div id="exm-minimum-description-length" class="theorem example">
 <p><span class="theorem-title"><strong>Example 2 (The minimum description length model for coin flips)</strong></span> &nbsp;</p>
 <!-- no-figure: the example is one chosen model -->
 <p>The chunk below applies <a href="#/def-minimum-description-length" class="quarto-xref">Definition&nbsp;2</a> to the <a href="#/def-two-part-description-length">two-part description lengths</a> of <a href="#/exm-two-part-description-length" class="quarto-xref">Example&nbsp;1</a>. It prints the model with the smallest two-part description length, and it prints the length of writing the <span class="math inline">\(100\)</span> flips, with <span class="math inline">\(70\)</span> heads, out as plain heads and tails.</p>
 <div class="cell">
-<details class="code-fold">
-<summary>[Code]</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a aria-label="1"></a>chosen <span class="ot">&lt;-</span> <span class="fu">which.min</span>(total_bits)</span>
+<details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a aria-label="1"></a>chosen <span class="ot">&lt;-</span> <span class="fu">which.min</span>(total_bits)</span>
 <span id="cb2-2"><a aria-label="2"></a>success_prob[chosen]</span>
 <span id="cb2-3"><a aria-label="3"></a><span class="co">#&gt; [1] 0.7</span></span>
 <span id="cb2-4"><a aria-label="4"></a>total_bits[chosen]</span>
@@ -404,26 +382,18 @@
 </div>
 <p>The principle chooses the model with the <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability">probability</a> of heads <span class="math inline">\(0.7\)</span>, with a two-part length of <span class="math inline">\(91.3\)</span> <a href="./entropy.html#def-bit">bits</a>. That is shorter than the <span class="math inline">\(100\)</span> bits of the flips themselves, because the flips are far from fair.</p>
 </div>
-</section>
-<section class="slide level2">
-
-<div id="thm-minimum-description-length-maximum-likelihood" class="theorem">
+</section><section class="slide level2"><div id="thm-minimum-description-length-maximum-likelihood" class="theorem">
 <p><span class="theorem-title"><strong>Theorem 1 (Minimum description length and maximum likelihood)</strong></span> Let <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\)</span> be data, and let <span class="math inline">\(p_1, \ldots, p_m\)</span> be models that give <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\)</span> the <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability">probabilities</a> <span class="math inline">\(p_j(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) &gt; 0\)</span>, with the same <a href="./source-coding.html#def-code">codeword length</a> <span class="math inline">\({\ell\mathopen{}\left(p_j\right)\mathclose{}} = \ell_0\)</span> for every model. Then a model has the smallest <a href="#/def-two-part-description-length">two-part description length</a> of <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\)</span> exactly when it is a <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle">maximum likelihood estimate</a> of the model given <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\)</span>.</p>
 </div>
 <div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span>Every model has the first part <span class="math inline">\(\ell_0\)</span>, so the models differ only in the second part <span class="math inline">\({\mathbb{s}_{p_j}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}\)</span>. The <a href="./entropy.html#def-surprisal">surprisal</a> <span class="math inline">\(\log_2 \frac{1}{u}\)</span> decreases as the <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability">probability</a> <span class="math inline">\(u\)</span> increases. So the second part is smallest for the model with the largest <span class="math inline">\(p_j(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\)</span>, which is a <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle">maximum likelihood estimate</a>.</p>
 </div>
-</section>
-<section class="slide level2">
-
-<div id="exm-minimum-description-length-maximum-likelihood" class="theorem example">
+</section><section class="slide level2"><div id="exm-minimum-description-length-maximum-likelihood" class="theorem example">
 <p><span class="theorem-title"><strong>Example 3 (Equal codeword lengths for the coin flips)</strong></span> &nbsp;</p>
 <!-- no-figure: the example is two chosen models -->
 <p>The <span class="math inline">\(9\)</span> models of <a href="#/exm-two-part-description-length" class="quarto-xref">Example&nbsp;1</a> have codewords of equal length, so <a href="#/thm-minimum-description-length-maximum-likelihood" class="quarto-xref">Theorem&nbsp;1</a> applies to the data of <span class="math inline">\(70\)</span> heads in <span class="math inline">\(100\)</span> flips. The chunk below compares the model with the shortest <a href="#/def-two-part-description-length">two-part description length</a> to the model that gives the flips the highest <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability">probability</a>.</p>
 <div class="cell">
-<details class="code-fold">
-<summary>[Code]</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a aria-label="1"></a>likelihood <span class="ot">&lt;-</span> success_prob<span class="sc">^</span>n_heads <span class="sc">*</span> (<span class="dv">1</span> <span class="sc">-</span> success_prob)<span class="sc">^</span>(n_flips <span class="sc">-</span> n_heads)</span>
+<details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a aria-label="1"></a>likelihood <span class="ot">&lt;-</span> success_prob<span class="sc">^</span>n_heads <span class="sc">*</span> (<span class="dv">1</span> <span class="sc">-</span> success_prob)<span class="sc">^</span>(n_flips <span class="sc">-</span> n_heads)</span>
 <span id="cb3-2"><a aria-label="2"></a>success_prob[<span class="fu">which.max</span>(likelihood)]</span>
 <span id="cb3-3"><a aria-label="3"></a><span class="co">#&gt; [1] 0.7</span></span>
 <span id="cb3-4"><a aria-label="4"></a>success_prob[<span class="fu">which.min</span>(total_bits)]</span>
@@ -432,15 +402,10 @@
 </div>
 <p>Both models have the probability of heads <span class="math inline">\(0.7\)</span>, as the <a href="https://morrison-lab.github.io/mcs/proof-writing.html#def-theorem">theorem</a> says.</p>
 </div>
-</section>
-<section class="slide level2">
-
-<div id="rem-minimum-description-length-source" class="proof remark">
+</section><section class="slide level2"><div id="rem-minimum-description-length-source" class="proof remark">
 <p><span class="proof-title"><em>Remark 1</em> (Where the minimum description length principle comes from). </span><span class="citation" data-cites="cover2006elements">Cover and Thomas (<a href="#/references" role="doc-biblioref" onclick="">2006, sec. 14.13</a>)</span> state the principle as the choice of the model such that the model’s length plus the length of the data given the model is as short as possible. They give the model’s length as its Kolmogorov complexity, not as the length of a codeword from a <a href="./huffman-codes.html#def-prefix-code">prefix code</a>.</p>
 </div>
-</section>
-<section id="references" class="slide level2 unnumbered smaller scrollable">
-<h2>References</h2>
+</section><section id="references" class="slide level2 unnumbered smaller scrollable"><h2>References</h2>
 <div id="refs" class="references csl-bib-body hanging-indent" role="list">
 <div id="ref-cover2006elements" class="csl-entry" role="listitem">
 Cover, Thomas M., and Joy A. Thomas. 2006. <em>Elements of Information Theory</em>. 2nd ed. Wiley-Interscience. <a href="https://doi.org/10.1002/047174882X">https://doi.org/10.1002/047174882X</a>.
@@ -721,9 +686,7 @@ window.addEventListener("load", function () {
   revealEquationHashTarget();
 });
 window.addEventListener("hashchange", revealEquationHashTarget);
-</script>
-
-<script>
+</script><script>
 (function () {
   var css = [
     "#revealjs-html-link {",
@@ -837,33 +800,15 @@ window.addEventListener("hashchange", revealEquationHashTarget);
     initRevealJsHtmlLink();
   }
 })();
-</script>
-
-</section>
-    </div>
+</script></section>
+</div>
   <div class="quarto-auto-generated-content" style="display: none;">
 <div class="footer footer-default">
 
 </div>
 </div></div>
 
-  <script>window.backupDefine = window.define; window.define = undefined;</script>
-  <script src="site_libs/revealjs/dist/reveal.js"></script>
-  <!-- reveal.js plugins -->
-  <script src="site_libs/revealjs/plugin/quarto-line-highlight/line-highlight.js"></script>
-  <script src="site_libs/revealjs/plugin/pdf-export/pdfexport.js"></script>
-  <script src="site_libs/revealjs/plugin/reveal-menu/menu.js"></script>
-  <script src="site_libs/revealjs/plugin/reveal-menu/quarto-menu.js"></script>
-  <script src="site_libs/revealjs/plugin/quarto-support/support.js"></script>
-  
-
-  <script src="site_libs/revealjs/plugin/notes/notes.js"></script>
-  <script src="site_libs/revealjs/plugin/search/search.js"></script>
-  <script src="site_libs/revealjs/plugin/zoom/zoom.js"></script>
-  <script src="site_libs/revealjs/plugin/math/math.js"></script>
-  <script>window.define = window.backupDefine; window.backupDefine = undefined;</script>
-
-  <script>
+  <script>window.backupDefine = window.define; window.define = undefined;</script><script src="site_libs/revealjs/dist/reveal.js"></script><!-- reveal.js plugins --><script src="site_libs/revealjs/plugin/quarto-line-highlight/line-highlight.js"></script><script src="site_libs/revealjs/plugin/pdf-export/pdfexport.js"></script><script src="site_libs/revealjs/plugin/reveal-menu/menu.js"></script><script src="site_libs/revealjs/plugin/reveal-menu/quarto-menu.js"></script><script src="site_libs/revealjs/plugin/quarto-support/support.js"></script><script src="site_libs/revealjs/plugin/notes/notes.js"></script><script src="site_libs/revealjs/plugin/search/search.js"></script><script src="site_libs/revealjs/plugin/zoom/zoom.js"></script><script src="site_libs/revealjs/plugin/math/math.js"></script><script>window.define = window.backupDefine; window.backupDefine = undefined;</script><script>
 
       // Full list of configuration options available at:
       // https://revealjs.com/config/
@@ -1054,8 +999,7 @@ window.addEventListener("hashchange", revealEquationHashTarget);
           RevealZoom
         ]
       });
-    </script>
-    <script>
+    </script><script>
     // Put each folded code cell inside the tab it belongs to.
     // Quarto hoists the `details.code-fold` of a cross-referenced figure out of the figure,
     // so an R and a Python tab end up with their folds stacked above the whole figure.
@@ -1099,8 +1043,7 @@ window.addEventListener("hashchange", revealEquationHashTarget);
         panes[index].insertBefore(fold, panes[index].firstChild);
       });
     });
-    </script>
-    <script id="quarto-html-after-body" type="application/javascript">
+    </script><script id="quarto-html-after-body" type="application/javascript">
       window.document.addEventListener("DOMContentLoaded", function (event) {
         const tabsets =  window.document.querySelectorAll(".panel-tabset-tabby")
         tabsets.forEach(function(tabset) {
@@ -1331,6 +1274,6 @@ window.addEventListener("hashchange", revealEquationHashTarget);
         }
       });
       </script>
-    
+
 
 </body></html>

@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-07 13:14:33 (PST)
+Last modified: 2026-12-09 13:22:54 (PST)
 
 The [entropy](https://morrison-lab.github.io/pds/expectation.html#def-entropy) of a [random variable](https://morrison-lab.github.io/pds/random-variables.html#def-random-variable) averages its [surprisal](entropy.llms.md#def-surprisal). Other summaries of its [probabilities](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) answer other questions. This page adds the smallest of them, the [min-entropy](#def-min-entropy), to the [collision entropy](entropy.llms.md#def-renyi-entropy).
 
@@ -36,7 +36,7 @@ The [entropy](https://morrison-lab.github.io/pds/expectation.html#def-entropy) o
 >
 > Show code
 >
-> ``` r
+> ``` downlit
 > p <- c(1 / 2, 1 / 4, 1 / 4)
 > max_prob <- max(p)
 > min_entropy <- -log2(max_prob)
@@ -77,7 +77,7 @@ The [entropy](https://morrison-lab.github.io/pds/expectation.html#def-entropy) o
 >
 > Show code
 >
-> ``` r
+> ``` downlit
 > p <- c(1 / 2, 1 / 4, 1 / 4)
 > min_entropy <- -log2(max(p))
 > collision_entropy <- -log2(sum(p^2))

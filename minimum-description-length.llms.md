@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-07 13:14:33 (PST)
+Last modified: 2026-12-09 13:22:54 (PST)
 
 A model that fits the data well gives the data a short [code](source-coding.llms.md#def-code), but a model that is itself long to describe costs [bits](entropy.llms.md#def-bit) of its own. This page counts both costs in bits, and chooses the model that makes the sum shortest.
 
@@ -38,7 +38,7 @@ A model that fits the data well gives the data a short [code](source-coding.llms
 >
 > Show code
 >
-> ``` r
+> ``` downlit
 > n_flips <- 100
 > n_heads <- 70
 > success_prob <- seq(0.1, 0.9, by = 0.1)
@@ -64,7 +64,7 @@ A model that fits the data well gives the data a short [code](source-coding.llms
 >
 > Show code
 >
-> ``` r
+> ``` downlit
 > chosen <- which.min(total_bits)
 > success_prob[chosen]
 > #> [1] 0.7
@@ -92,7 +92,7 @@ A model that fits the data well gives the data a short [code](source-coding.llms
 >
 > Show code
 >
-> ``` r
+> ``` downlit
 > likelihood <- success_prob^n_heads * (1 - success_prob)^(n_flips - n_heads)
 > success_prob[which.max(likelihood)]
 > #> [1] 0.7

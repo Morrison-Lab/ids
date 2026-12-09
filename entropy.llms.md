@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-07 13:14:33 (PST)
+Last modified: 2026-12-09 13:22:54 (PST)
 
 This page builds on the definitions of [entropy, cross-entropy and Kullback–Leibler divergence](https://morrison-lab.github.io/pds/expectation.html#sec-entropy) in *[Probability for Data Science](https://morrison-lab.github.io/pds/)*.
 
@@ -40,7 +40,7 @@ This page builds on the definitions of [entropy, cross-entropy and Kullback–Le
 >
 > Show code
 >
-> ``` r
+> ``` downlit
 > rarity <- function(p) 1 / p
 > p_fair <- 1 / 6
 > p_loaded_six <- 1 / 2
@@ -72,7 +72,7 @@ This page builds on the definitions of [entropy, cross-entropy and Kullback–Le
 >
 > Show code
 >
-> ``` r
+> ``` downlit
 > p_value <- c(1 / 4, 1 / 100, 1)
 > rarity_value <- 1 / p_value
 > odds_against <- (1 - p_value) / p_value
@@ -126,7 +126,7 @@ This page builds on the definitions of [entropy, cross-entropy and Kullback–Le
 >
 > Show code
 >
-> ``` r
+> ``` downlit
 > p_four <- 1 / 4
 > rarity_four <- 1 / p_four
 > surprisal_four <- log2(rarity_four)
@@ -205,7 +205,7 @@ This page builds on the definitions of [entropy, cross-entropy and Kullback–Le
 >
 > Show code
 >
-> ``` r
+> ``` downlit
 > p_heads <- 0.2
 > from_base_two <- -log(x = p_heads, base = 2)
 > from_base_half <- log(x = p_heads, base = 0.5)
@@ -359,7 +359,7 @@ This page builds on the definitions of [entropy, cross-entropy and Kullback–Le
 >
 > Show code
 >
-> ``` r
+> ``` downlit
 > p_other_faces <- rep(1 / 10, 5)
 > p <- c(1 / 2, p_other_faces)
 > surprisal <- -log2(p)
@@ -451,7 +451,7 @@ This page builds on the definitions of [entropy, cross-entropy and Kullback–Le
 >
 > Show code
 >
-> ``` r
+> ``` downlit
 > p <- c(1 / 2, 1 / 4, 1 / 4)
 > expected_prob <- sum(p^2)
 > collision_entropy <- -log2(expected_prob)
@@ -518,7 +518,7 @@ This page builds on the definitions of [entropy, cross-entropy and Kullback–Le
 >
 > Show code
 >
-> ``` r
+> ``` downlit
 > s_xy <- -log2(0.1)
 > s_x <- -log2(0.5)
 > s_y_given_x <- -log2(0.2)
@@ -573,7 +573,7 @@ This page builds on the definitions of [entropy, cross-entropy and Kullback–Le
 >
 > Show code
 >
-> ``` r
+> ``` downlit
 > s_xy <- -log2(0.1)
 > s_x <- -log2(0.5)
 > s_y_given_x <- -log2(0.2)
@@ -606,7 +606,7 @@ This page builds on the definitions of [entropy, cross-entropy and Kullback–Le
 >
 > Show code
 >
-> ``` r
+> ``` downlit
 > s_xy <- -log2(0.1)
 > s_y <- -log2(0.5)
 > s_x_given_y <- -log2(0.2)
@@ -760,7 +760,7 @@ This page builds on the definitions of [entropy, cross-entropy and Kullback–Le
 >
 > Show code
 >
-> ``` r
+> ``` downlit
 > entropy <- function(p) -sum(p * log2(p))
 > joint <- matrix(
 >   data = c(0.4, 0.1, 0.1, 0.4),
@@ -914,7 +914,7 @@ This page builds on the definitions of [entropy, cross-entropy and Kullback–Le
 >
 > Show code
 >
-> ``` r
+> ``` downlit
 > entropy <- function(p) -sum(p * log2(p))
 > joint <- matrix(
 >   data = c(0.4, 0.1, 0.1, 0.4),
@@ -945,7 +945,7 @@ This page builds on the definitions of [entropy, cross-entropy and Kullback–Le
 >
 > Show code
 >
-> ``` r
+> ``` downlit
 > entropy_bits <- function(p) -sum(p * log2(p))
 > joint_copy <- matrix(data = c(0.4, 0.1, 0.1, 0.4), nrow = 2)
 > h_xy_bars <- entropy_bits(joint_copy)
@@ -1023,7 +1023,7 @@ This page builds on the definitions of [entropy, cross-entropy and Kullback–Le
 >
 > Show code
 >
-> ``` r
+> ``` downlit
 > joint <- matrix(
 >   data = c(0.4, 0.1, 0.1, 0.4),
 >   nrow = 2,
@@ -1078,7 +1078,7 @@ This page builds on the definitions of [entropy, cross-entropy and Kullback–Le
 >
 > Show code
 >
-> ``` r
+> ``` downlit
 > p <- c(0.9, 0.1)
 > q <- c(0.5, 0.5)
 > c(
@@ -1162,7 +1162,7 @@ This page builds on the definitions of [entropy, cross-entropy and Kullback–Le
 >
 > Show code
 >
-> ``` r
+> ``` downlit
 > joint_dependent <- matrix(data = c(0.4, 0.1, 0.1, 0.4), nrow = 2)
 > ratio_dependent <- joint_dependent / outer(
 >   X = rowSums(joint_dependent),
@@ -1208,7 +1208,7 @@ This page builds on the definitions of [entropy, cross-entropy and Kullback–Le
 >
 > Show code
 >
-> ``` r
+> ``` downlit
 > h_y <- 1
 > h_y_given_x <- -0.8 * log2(0.8) - 0.2 * log2(0.2)
 > c(h_y = h_y, h_y_given_x = h_y_given_x)
@@ -1529,7 +1529,7 @@ This page builds on the definitions of [entropy, cross-entropy and Kullback–Le
 >
 > Show code
 >
-> ``` r
+> ``` downlit
 > s_x1 <- -log2(0.5)
 > s_x2_given_x1 <- -log2(0.8)
 > s_x3_given_x12 <- -log2(0.2)
@@ -1575,7 +1575,7 @@ This page builds on the definitions of [entropy, cross-entropy and Kullback–Le
 >
 > Show code
 >
-> ``` r
+> ``` downlit
 > flip <- 0.2
 > channel <- matrix(
 >   data = c(1 - flip, flip, flip, 1 - flip),
@@ -1614,7 +1614,7 @@ This page builds on the definitions of [entropy, cross-entropy and Kullback–Le
 >
 > Show code
 >
-> ``` r
+> ``` downlit
 > flip <- 0.2
 > h_coin <- -flip * log2(flip) - (1 - flip) * log2(1 - flip)
 > h_x3_given_x2 <- h_coin
@@ -1660,7 +1660,7 @@ This page builds on the definitions of [entropy, cross-entropy and Kullback–Le
 >
 > Show code
 >
-> ``` r
+> ``` downlit
 > flip <- 0.2
 > h_coin <- -flip * log2(flip) - (1 - flip) * log2(1 - flip)
 > h_x3_given_x1_x2 <- h_coin
@@ -1701,7 +1701,7 @@ This page builds on the definitions of [entropy, cross-entropy and Kullback–Le
 >
 > Show code
 >
-> ``` r
+> ``` downlit
 > entropy <- function(p) -sum(p[p > 0] * log2(p[p > 0]))
 > joint <- array(data = 0, dim = c(2, 2, 2))
 > for (x in 0:1) {
@@ -1736,7 +1736,7 @@ This page builds on the definitions of [entropy, cross-entropy and Kullback–Le
 >
 > Show code
 >
-> ``` r
+> ``` downlit
 > flip <- 0.2
 > copy <- matrix(
 >   data = c(1 - flip, flip, flip, 1 - flip),
@@ -1824,7 +1824,7 @@ This page builds on the definitions of [entropy, cross-entropy and Kullback–Le
 >
 > Show code
 >
-> ``` r
+> ``` downlit
 > h_coin <- function(flip) -flip * log2(flip) - (1 - flip) * log2(1 - flip)
 > i_x1_x2 <- 1 - h_coin(flip = 0.2)
 > i_x1_x3 <- 1 - h_coin(flip = 0.32)

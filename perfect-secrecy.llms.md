@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-07 13:14:33 (PST)
+Last modified: 2026-12-09 13:22:54 (PST)
 
 A cipher hides a message from an eavesdropper who sees only the ciphertext. [Mutual information](entropy.llms.md#def-mutual-information) says exactly how much the ciphertext can reveal, and so how much key a cipher needs.
 
@@ -36,7 +36,7 @@ A cipher hides a message from an eavesdropper who sees only the ciphertext. [Mut
 >
 > Show code
 >
-> ``` r
+> ``` downlit
 > prior <- c(0.4, 0.3, 0.2, 0.1)
 > joint <- matrix(0, nrow = 4, ncol = 4)
 > for (m in 0:3) {
@@ -92,7 +92,7 @@ A cipher hides a message from an eavesdropper who sees only the ciphertext. [Mut
 >
 > Show code
 >
-> ``` r
+> ``` downlit
 > prior <- c(0.4, 0.3, 0.2, 0.1)
 > key_prob <- rep(1 / 4, 4)
 > message_entropy <- -sum(prior * log2(prior))

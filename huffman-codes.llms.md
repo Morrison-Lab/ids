@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-07 13:14:33 (PST)
+Last modified: 2026-12-09 13:22:54 (PST)
 
 [Source coding](source-coding.llms.md) shows that the [entropy](https://morrison-lab.github.io/pds/expectation.html#def-entropy) of a source is the least average length of a code for it, up to one [bit](entropy.llms.md#def-bit). This page asks which codes a decoder can read one codeword at a time, and how long such a code must be.
 
@@ -74,7 +74,7 @@ Last modified: 2026-12-07 13:14:33 (PST)
 >
 > Show code
 >
-> ``` r
+> ``` downlit
 > is_prefix_code <- function(codewords) {
 >   index <- seq_along(codewords)
 >   pairs <- expand.grid(shorter = index, longer = index)
@@ -134,7 +134,7 @@ Last modified: 2026-12-07 13:14:33 (PST)
 >
 > Show code
 >
-> ``` r
+> ``` downlit
 > huffman_code <- function(p) {
 >   codewords <- rep("", length(p))
 >   weights <- p
@@ -168,7 +168,7 @@ Last modified: 2026-12-07 13:14:33 (PST)
 >
 > Show code
 >
-> ``` r
+> ``` downlit
 > c(expected_length = expected_length, entropy = entropy, kraft_sum = kraft_sum)
 > #> expected_length         entropy       kraft_sum 
 > #>        2.200000        2.121928        1.000000
@@ -209,7 +209,7 @@ Last modified: 2026-12-07 13:14:33 (PST)
 >
 > Show code
 >
-> ``` r
+> ``` downlit
 > p <- c(0.4, 0.2, 0.2, 0.1, 0.1)
 > huffman_lengths <- c(2, 2, 2, 3, 3)
 > fixed_lengths <- rep(3, length(p))
@@ -248,7 +248,7 @@ Last modified: 2026-12-07 13:14:33 (PST)
 >
 > Show code
 >
-> ``` r
+> ``` downlit
 > p <- c(0.4, 0.2, 0.2, 0.1, 0.1)
 > huffman_lengths <- c(2, 2, 2, 3, 3)
 > entropy <- -sum(p * log2(p))

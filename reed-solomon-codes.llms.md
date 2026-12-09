@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-07 13:14:33 (PST)
+Last modified: 2026-12-09 13:22:54 (PST)
 
 A [Reed–Solomon code](error-correcting-codes.llms.md#def-reed-solomon-code) recovers the message when fewer than $d / 2$ symbols are corrupted, where $d$ is its [minimum distance](error-correcting-codes.llms.md#def-hamming-distance). Past that point a received word can be near several codewords, and a decoder can return all of them as a list.
 
@@ -32,7 +32,7 @@ A [Reed–Solomon code](error-correcting-codes.llms.md#def-reed-solomon-code) re
 >
 > Show code
 >
-> ``` r
+> ``` downlit
 > points <- 0:4
 > lines <- expand.grid(m0 = 0:4, m1 = 0:4)
 > codeword <- function(m0, m1) (m0 + m1 * points) %% 5
@@ -74,7 +74,7 @@ A [Reed–Solomon code](error-correcting-codes.llms.md#def-reed-solomon-code) re
 >
 > Show code
 >
-> ``` r
+> ``` downlit
 > choose(5, 2) / choose(3, 2)
 > #> [1] 3.333333
 > ```

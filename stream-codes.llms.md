@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-07 13:14:33 (PST)
+Last modified: 2026-12-09 13:22:54 (PST)
 
 A [Huffman code](huffman-codes.llms.md#def-huffman-code) gives each value a whole number of [bits](entropy.llms.md#def-bit), so its [expected length](source-coding.llms.md#def-expected-length) can exceed the [entropy](https://morrison-lab.github.io/pds/expectation.html#def-entropy) by nearly one bit per value. This page shows how to code a whole message at once, so that the waste is shared among all of its values.
 
@@ -36,7 +36,7 @@ A [Huffman code](huffman-codes.llms.md#def-huffman-code) gives each value a whol
 >
 > Show code
 >
-> ``` r
+> ``` downlit
 > p <- c(a = 0.5, b = 0.3, c = 0.2)
 > cdf_before <- cumsum(p) - p
 > message_values <- c("a", "c", "b", "a")
@@ -63,7 +63,7 @@ A [Huffman code](huffman-codes.llms.md#def-huffman-code) gives each value a whol
 >
 > Show code
 >
-> ``` r
+> ``` downlit
 > midpoint <- lower + width / 2
 > surprisal <- -log2(width)
 > n_digits <- ceiling(surprisal) + 1
@@ -141,7 +141,7 @@ A [Huffman code](huffman-codes.llms.md#def-huffman-code) gives each value a whol
 >
 > Show code
 >
-> ``` r
+> ``` downlit
 > message_text <- "aabababbabbbab"
 > symbols <- strsplit(message_text, "")[[1]]
 > phrases <- character(0)
@@ -177,7 +177,7 @@ A [Huffman code](huffman-codes.llms.md#def-huffman-code) gives each value a whol
 >
 > Show code
 >
-> ``` r
+> ``` downlit
 > phrase_length <- nchar(phrases)
 > prefixes <- substr(phrases, 1, phrase_length - 1)
 > positions <- match(prefixes, c("", phrases)) - 1
@@ -187,7 +187,7 @@ A [Huffman code](huffman-codes.llms.md#def-huffman-code) gives each value a whol
 >
 > Show code
 >
-> ``` r
+> ``` downlit
 > n_phrases <- length(phrases)
 > position_bits <- ceiling(log2(n_phrases))
 > code_bits <- n_phrases * (position_bits + 1)

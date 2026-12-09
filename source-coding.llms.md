@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-07 13:14:33 (PST)
+Last modified: 2026-12-09 13:22:54 (PST)
 
 ## 1 Codes
 
@@ -60,7 +60,7 @@ Last modified: 2026-12-07 13:14:33 (PST)
 >
 > Show code
 >
-> ``` r
+> ``` downlit
 > p <- c(1 / 2, 1 / 4, 1 / 4)
 > len <- c(1, 2, 2)
 > lengths_seen <- sort(unique(len))
@@ -153,7 +153,7 @@ Last modified: 2026-12-07 13:14:33 (PST)
 >
 > Show code
 >
-> ``` r
+> ``` downlit
 > p <- c(1 / 2, 1 / 4, 1 / 4)
 > q <- rep(1 / 3, 3)
 > cross_entropy <- -sum(p * log2(q))

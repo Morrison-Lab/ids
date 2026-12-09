@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-07 13:14:33 (PST)
+Last modified: 2026-12-09 13:22:54 (PST)
 
 The [posterior](https://morrison-lab.github.io/sds/bayesian-inference.html#def-posterior) of an unobserved quantity is often too hard to compute. Variational inference replaces it with a simpler stand-in that is close to it, where closeness is measured by the [KL divergence](kl-divergence.llms.md).
 
@@ -60,7 +60,7 @@ The [posterior](https://morrison-lab.github.io/sds/bayesian-inference.html#def-p
 >
 > Show code
 >
-> ``` r
+> ``` downlit
 > prior <- c(0.5, 0.3, 0.2)
 > likelihood <- c(0.1, 0.4, 0.8)
 > joint <- prior * likelihood

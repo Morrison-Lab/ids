@@ -7,16 +7,15 @@
 <link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
 <link href="site_libs/quarto-html/light-border.css" rel="stylesheet">
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
-<link href="site_libs/quarto-contrib/code-language-labels-1.0.2/code-language-labels.css" rel="stylesheet"><meta charset="utf-8">
-  <meta name="generator" content="quarto-1.11.9">
-
-  <title>Information Theory for Data Science – Stream codes</title>
-  <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <link rel="stylesheet" href="site_libs/revealjs/dist/reset.css">
-  <link rel="stylesheet" href="site_libs/revealjs/dist/reveal.css">
-  <style>
+<link href="site_libs/quarto-contrib/code-language-labels-1.0.2/code-language-labels.css" rel="stylesheet"><meta charset="UTF-8">
+<meta name="generator" content="quarto-1.11.9">
+<title>Information Theory for Data Science – Stream codes</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="stylesheet" href="site_libs/revealjs/dist/reset.css">
+<link rel="stylesheet" href="site_libs/revealjs/dist/reveal.css">
+<style>
     /* Default styles provided by pandoc.
     ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
     */
@@ -120,12 +119,12 @@
     div.csl-indent {
       margin-left: 2em;
     }  </style>
-  <link rel="stylesheet" href="site_libs/revealjs/dist/theme/quarto-2f864dea3a88ad6a30a035ab8c618cbd.css">
-  <link href="site_libs/revealjs/plugin/quarto-line-highlight/line-highlight.css" rel="stylesheet">
-  <link href="site_libs/revealjs/plugin/reveal-menu/menu.css" rel="stylesheet">
-  <link href="site_libs/revealjs/plugin/reveal-menu/quarto-menu.css" rel="stylesheet">
-  <link href="site_libs/revealjs/plugin/quarto-support/footer.css" rel="stylesheet">
-  <style type="text/css">
+<link rel="stylesheet" href="site_libs/revealjs/dist/theme/quarto-2f864dea3a88ad6a30a035ab8c618cbd.css">
+<link href="site_libs/revealjs/plugin/quarto-line-highlight/line-highlight.css" rel="stylesheet">
+<link href="site_libs/revealjs/plugin/reveal-menu/menu.css" rel="stylesheet">
+<link href="site_libs/revealjs/plugin/reveal-menu/quarto-menu.css" rel="stylesheet">
+<link href="site_libs/revealjs/plugin/quarto-support/footer.css" rel="stylesheet">
+<style type="text/css">
     .reveal div.sourceCode {
       margin: 0;
       overflow: auto;
@@ -213,7 +212,7 @@
       margin-right: 0; 
     }
   </style>
-  <!--
+<!--
     Colour-theme dropdown for the qwt revealjs format: Light, Off-white,
     Parchment, Dark. Pulled into every slide deck via the `include-in-header`
     entry in the `revealjs:` block of `_quarto-website.yml`. Pairs with
@@ -224,8 +223,7 @@
     "mln-theme", the key the website's theme dropdown (theme-picker.html) uses,
     so it carries across the site and the decks. First-time visitors get
     Dark if their system prefers it, and Off-white otherwise.
-  -->
-  <style>
+  --><style>
     #qwt-theme-select {
       position: fixed;
       bottom: 8px;
@@ -254,7 +252,7 @@
     }
     @media print { #qwt-theme-select { display: none; } }
   </style>
-  <script>
+<script>
   (function () {
     "use strict";
     var KEY = "mln-theme";
@@ -318,28 +316,22 @@
       init();
     }
   })();
-  </script>
-  <link href="site_libs/pagedtable-1.1/css/pagedtable.css" rel="stylesheet">
-  <script src="site_libs/pagedtable-1.1/js/pagedtable.js"></script>
+  </script><link href="site_libs/pagedtable-1.1/css/pagedtable.css" rel="stylesheet">
+<script src="site_libs/pagedtable-1.1/js/pagedtable.js"></script>
 </head>
 <body class="quarto-light">
   <div class="reveal">
     <div class="slides">
 
-<section id="title-slide" class="quarto-title-block center">
-  <h1 class="title">Stream codes</h1>
+<section id="title-slide" class="quarto-title-block center"><h1 class="title">Stream codes</h1>
 
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-07 13:14:33 (PST)</p>
-</section>
-<section class="slide level2">
-
-<p>A <a href="./huffman-codes.html#def-huffman-code">Huffman code</a> gives each value a whole number of <a href="./entropy.html#def-bit">bits</a>, so its <a href="./source-coding.html#def-expected-length">expected length</a> can exceed the <a href="https://morrison-lab.github.io/pds/expectation.html#def-entropy">entropy</a> by nearly one bit per value. This page shows how to code a whole message at once, so that the waste is shared among all of its values.</p>
-</section>
-<section id="sec-arithmetic-coding" class="slide level2 scrollable" data-number="1">
-<h2><span class="header-section-number">1</span> Arithmetic coding</h2>
+  <p class="date">Last modified: 2026-12-09 13:22:54 (PST)</p>
+</section><section class="slide level2"><p>A <a href="./huffman-codes.html#def-huffman-code">Huffman code</a> gives each value a whole number of <a href="./entropy.html#def-bit">bits</a>, so its <a href="./source-coding.html#def-expected-length">expected length</a> can exceed the <a href="https://morrison-lab.github.io/pds/expectation.html#def-entropy">entropy</a> by nearly one bit per value. This page shows how to code a whole message at once, so that the waste is shared among all of its values.</p>
+</section><section id="sec-arithmetic-coding" class="slide level2 scrollable" data-number="1"><h2>
+<span class="header-section-number">1</span> Arithmetic coding</h2>
 <!-- No slidebreak here: the heading shares its slide with the def-arithmetic-code div. -->
 <div id="def-arithmetic-code" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 1 (Arithmetic code)</strong></span> Let <span class="math inline">\(X\)</span> be a <a href="https://morrison-lab.github.io/pds/random-variables.html#def-discrete-rv">discrete random variable</a> whose values come in a fixed order, with <a href="https://morrison-lab.github.io/pds/random-variables.html#def-pmf">probability mass function</a> <span class="math inline">\(\mathbb{p}\)</span>, and let <span class="math inline">\(F(x) = {s_{x' &lt; x}} {\mathbb{p}\mathopen{}\left(x'\right)\mathclose{}}\)</span> for the values <span class="math inline">\(x'\)</span> before <span class="math inline">\(x\)</span>. For a message <span class="math inline">\(x = (x_1, \ldots, x_n)\)</span> of <span class="math inline">\(n\)</span> <a href="https://morrison-lab.github.io/pds/independence.html#def-indpt">independent</a> copies of <span class="math inline">\(X\)</span>, the <strong>arithmetic code</strong> is built as follows:</p>
@@ -349,17 +341,12 @@
 <li>Let <span class="math inline">\([a, a + w)\)</span> be the final slice, and let <span class="math inline">\(m = a + w/2\)</span> be its midpoint. The codeword <span class="math inline">\(c(x)\)</span> is the first <span class="math inline">\({\ell\mathopen{}\left(x\right)\mathclose{}}\)</span> <a href="./entropy.html#def-bit">bits</a> of <span class="math inline">\(m\)</span> after the point, where the length <span class="math inline">\({\ell\mathopen{}\left(x\right)\mathclose{}} = {\mathopen{}\left\lceil-\log_2 w\right\rceil\mathclose{}} + 1\)</span> is part of this definition.</li>
 </ol>
 </div>
-</section>
-<section class="slide level2">
-
-<div id="exm-arithmetic-code" class="theorem example">
+</section><section class="slide level2"><div id="exm-arithmetic-code" class="theorem example">
 <p><span class="theorem-title"><strong>Example 1 (An arithmetic code for a short message)</strong></span> &nbsp;</p>
 <!-- no-figure: the example is a table of intervals and one codeword -->
 <p>Take a source with the values <span class="math inline">\(a\)</span>, <span class="math inline">\(b\)</span> and <span class="math inline">\(c\)</span>, in that order, and the <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability">probabilities</a> <span class="math inline">\((0.5, 0.3, 0.2)\)</span>. The code below follows <a href="#/def-arithmetic-code" class="quarto-xref">Definition&nbsp;1</a> for the message <span class="math inline">\(a, c, b, a\)</span>. It prints the slice after each round, then the codeword and its <a href="./source-coding.html#def-code">codeword length</a>.</p>
 <div class="cell">
-<details class="code-fold">
-<summary>[Code]</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a aria-label="1"></a>p <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="at">a =</span> <span class="fl">0.5</span>, <span class="at">b =</span> <span class="fl">0.3</span>, <span class="at">c =</span> <span class="fl">0.2</span>)</span>
+<details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a aria-label="1"></a>p <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="at">a =</span> <span class="fl">0.5</span>, <span class="at">b =</span> <span class="fl">0.3</span>, <span class="at">c =</span> <span class="fl">0.2</span>)</span>
 <span id="cb1-2"><a aria-label="2"></a>cdf_before <span class="ot">&lt;-</span> <span class="fu">cumsum</span>(p) <span class="sc">-</span> p</span>
 <span id="cb1-3"><a aria-label="3"></a>message_values <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"a"</span>, <span class="st">"c"</span>, <span class="st">"b"</span>, <span class="st">"a"</span>)</span>
 <span id="cb1-4"><a aria-label="4"></a>n <span class="ot">&lt;-</span> <span class="fu">length</span>(message_values)</span>
@@ -381,17 +368,14 @@
 <span id="cb1-20"><a aria-label="20"></a>  <span class="at">upper =</span> uppers,</span>
 <span id="cb1-21"><a aria-label="21"></a>  <span class="at">width =</span> widths</span>
 <span id="cb1-22"><a aria-label="22"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</details>
-<div class="cell-output-display">
+</details><div class="cell-output-display">
 <div data-pagedtable="false">
   <script data-pagedtable-source="" type="application/json">
 {"columns":[{"label":["symbol"],"name":[1],"type":["chr"],"align":["left"]},{"label":["lower"],"name":[2],"type":["dbl"],"align":["right"]},{"label":["upper"],"name":[3],"type":["dbl"],"align":["right"]},{"label":["width"],"name":[4],"type":["dbl"],"align":["right"]}],"data":[{"1":"a","2":"0.00","3":"0.500","4":"0.500"},{"1":"c","2":"0.40","3":"0.500","4":"0.100"},{"1":"b","2":"0.45","3":"0.480","4":"0.030"},{"1":"a","2":"0.45","3":"0.465","4":"0.015"}],"options":{"columns":{"min":{},"max":[10]},"rows":{"min":[10],"max":[10]},"pages":{}}}
   </script>
 </div>
 </div>
-<details class="code-fold">
-<summary>[Code]</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a aria-label="1"></a>midpoint <span class="ot">&lt;-</span> lower <span class="sc">+</span> width <span class="sc">/</span> <span class="dv">2</span></span>
+<details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a aria-label="1"></a>midpoint <span class="ot">&lt;-</span> lower <span class="sc">+</span> width <span class="sc">/</span> <span class="dv">2</span></span>
 <span id="cb2-2"><a aria-label="2"></a>surprisal <span class="ot">&lt;-</span> <span class="sc">-</span><span class="fu">log2</span>(width)</span>
 <span id="cb2-3"><a aria-label="3"></a>n_digits <span class="ot">&lt;-</span> <span class="fu">ceiling</span>(surprisal) <span class="sc">+</span> <span class="dv">1</span></span>
 <span id="cb2-4"><a aria-label="4"></a>positions <span class="ot">&lt;-</span> <span class="fu">seq_len</span>(n_digits)</span>
@@ -406,10 +390,7 @@
 </div>
 <p>The final slice has width <span class="math inline">\(0.015\)</span>, which is the product <span class="math inline">\(0.5 \times 0.2 \times 0.3 \times 0.5\)</span> of the probabilities of the four values. The codeword is <span class="math inline">\(01110101\)</span>, with <span class="math inline">\(8\)</span> digits, which is the message’s <a href="./entropy.html#def-surprisal">surprisal</a> of <span class="math inline">\(6.059\)</span> <a href="./entropy.html#def-bit">bits</a> rounded up to a whole number, plus one.</p>
 </div>
-</section>
-<section class="slide level2">
-
-<div id="lem-arithmetic-interval" class="theorem lemma">
+</section><section class="slide level2"><div id="lem-arithmetic-interval" class="theorem lemma">
 <p><span class="theorem-title"><strong>Lemma 1 (The intervals of an arithmetic code)</strong></span> In the <a href="#/def-arithmetic-code">arithmetic code</a> for <span class="math inline">\(n\)</span> <a href="https://morrison-lab.github.io/pds/independence.html#def-indpt">independent</a> copies of <span class="math inline">\(X\)</span>, the final slice of a message <span class="math inline">\(x = (x_1, \ldots, x_n)\)</span> has width <span class="math inline">\({\mathbb{p}\mathopen{}\left(x_1\right)\mathclose{}} \cdots {\mathbb{p}\mathopen{}\left(x_n\right)\mathclose{}}\)</span>, and the final slices of two different messages do not overlap.</p>
 </div>
 <div class="proof">
@@ -417,10 +398,7 @@
 <p>The parts that the values of <span class="math inline">\(X\)</span> own are the slices <span class="math inline">\([F(x), F(x) + {\mathbb{p}\mathopen{}\left(x\right)\mathclose{}})\)</span>, which do not overlap, because each starts where the one before it ends. So the parts of one slice do not overlap either.</p>
 <p>Let <span class="math inline">\(x\)</span> and <span class="math inline">\(x'\)</span> be two different messages, and let <span class="math inline">\(j\)</span> be the first position where they differ. Before round <span class="math inline">\(j\)</span>, both messages have the same slice. At round <span class="math inline">\(j\)</span> they take different parts of it, which do not overlap. Later rounds keep each slice inside its own part, so the final slices do not overlap.</p>
 </div>
-</section>
-<section class="slide level2">
-
-<div id="thm-arithmetic-prefix-code" class="theorem">
+</section><section class="slide level2"><div id="thm-arithmetic-prefix-code" class="theorem">
 <p><span class="theorem-title"><strong>Theorem 1 (Arithmetic codes are prefix codes)</strong></span> Let <span class="math inline">\(X\)</span> be a <a href="https://morrison-lab.github.io/pds/random-variables.html#def-discrete-rv">discrete random variable</a> whose values each have <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability">probability</a>. Then the codewords of the <a href="#/def-arithmetic-code">arithmetic code</a> for <span class="math inline">\(n\)</span> <a href="https://morrison-lab.github.io/pds/independence.html#def-indpt">independent</a> copies of <span class="math inline">\(X\)</span> form a <a href="./huffman-codes.html#def-prefix-code">prefix code</a> on the messages of length <span class="math inline">\(n\)</span>.</p>
 </div>
 <div class="proof">
@@ -429,10 +407,7 @@
 <p>Because <span class="math inline">\(k \ge -\log_2 w + 1\)</span>, we have <span class="math inline">\(2^{-k} \le w/2\)</span>. So <span class="math inline">\(t &gt; m - 2^{-k} \ge m - w/2 = a\)</span>, and <span class="math inline">\(t + 2^{-k} \le m + w/2 = a + w\)</span>. This shows that the slice <span class="math inline">\([t, t + 2^{-k})\)</span>, which holds the numbers whose <a href="./entropy.html#def-bit">bits</a> begin with <span class="math inline">\(c(x)\)</span>, lies inside the final slice of <span class="math inline">\(x\)</span>.</p>
 <p>Suppose that <span class="math inline">\(c(x)\)</span> were the beginning of <span class="math inline">\(c(x')\)</span> for two different messages <span class="math inline">\(x\)</span> and <span class="math inline">\(x'\)</span>. Every number whose digits begin with <span class="math inline">\(c(x')\)</span> also begins with <span class="math inline">\(c(x)\)</span>, so the slice of <span class="math inline">\(c(x')\)</span> lies inside the slice of <span class="math inline">\(c(x)\)</span>. The first lies inside the final slice of <span class="math inline">\(x'\)</span>, and the second inside the final slice of <span class="math inline">\(x\)</span>, so these two final slices would share a point. <a href="#/lem-arithmetic-interval" class="quarto-xref">Lemma&nbsp;1</a> rules that out, so no codeword is the beginning of another.</p>
 </div>
-</section>
-<section class="slide level2">
-
-<div id="thm-arithmetic-code-length" class="theorem">
+</section><section class="slide level2"><div id="thm-arithmetic-code-length" class="theorem">
 <p><span class="theorem-title"><strong>Theorem 2 (The expected length of an arithmetic code)</strong></span> Let <span class="math inline">\(X\)</span> be a <a href="https://morrison-lab.github.io/pds/random-variables.html#def-discrete-rv">discrete random variable</a> that takes a finite number of values, each with <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability">probability</a>, and let <span class="math inline">\({\mathbb{H}\mathopen{}\left(X\right)\mathclose{}}\)</span> be its <a href="https://morrison-lab.github.io/pds/expectation.html#def-entropy">entropy</a> with base-2 <a href="https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm">logarithms</a>. Then the <a href="#/def-arithmetic-code">arithmetic code</a> for <span class="math inline">\(n\)</span> <a href="https://morrison-lab.github.io/pds/independence.html#def-indpt">independent</a> copies of <span class="math inline">\(X\)</span> has <a href="./source-coding.html#def-expected-length">expected length</a></p>
 <p><span id="eq-arithmetic-code-length"><span class="math display">\[L&lt; n {\mathbb{H}\mathopen{}\left(X\right)\mathclose{}} + 2, \tag{2}\]</span></span></p>
 <p>which is fewer than <span class="math inline">\({\mathbb{H}\mathopen{}\left(X\right)\mathclose{}} + 2/n\)</span> <a href="./entropy.html#def-bit">bits</a> per copy.</p>
@@ -442,31 +417,22 @@
 <p><span id="eq-arithmetic-code-length-2"><span class="math display">\[{\ell\mathopen{}\left(x\right)\mathclose{}} = {\mathopen{}\left\lceil-\log_2 w\right\rceil\mathclose{}} + 1 &lt; -\log_2 w + 2 = \sum_{i=1}^{n} \mathopen{}\left(-\log_2 {\mathbb{p}\mathopen{}\left(x_i\right)\mathclose{}}\right)\mathclose{} + 2. \tag{3}\]</span></span></p>
 <p>Taking the average over messages, and using that each copy <span class="math inline">\(X_i\)</span> has the <a href="https://morrison-lab.github.io/pds/expectation.html#def-expectation">expectation</a> <span class="math inline">\({\mathbb{E}\mathopen{}\left[-\log_2 {\mathbb{p}\mathopen{}\left(X_i\right)\mathclose{}}\right]\mathclose{}} = {\mathbb{H}\mathopen{}\left(X\right)\mathclose{}}\)</span>, gives <span class="math inline">\(L&lt; n {\mathbb{H}\mathopen{}\left(X\right)\mathclose{}} + 2\)</span>. Dividing by <span class="math inline">\(n\)</span> gives the length per copy.</p>
 </div>
-</section>
-<section class="slide level2">
-
-<div id="rem-arithmetic-code-source" class="proof remark">
+</section><section class="slide level2"><div id="rem-arithmetic-code-source" class="proof remark">
 <p><span class="proof-title"><em>Remark 1</em> (Where arithmetic codes come from). </span><span class="citation" data-cites="cover2006elements">Cover and Thomas (<a href="#/references" role="doc-biblioref" onclick="">2006, sec. 5.9</a>)</span> give Shannon–Fano–Elias coding, which assigns each value a codeword from the midpoint of its slice of <span class="math inline">\([0, 1)\)</span>, in the way that <a href="#/def-arithmetic-code" class="quarto-xref">Definition&nbsp;1</a> does for a whole message. Cover and Thomas describe arithmetic coding, which finds the slice of a long message one value at a time, in section 13.3.</p>
 </div>
-</section>
-<section id="sec-lempel-ziv-coding" class="slide level2" data-number="2">
-<h2><span class="header-section-number">2</span> Lempel–Ziv coding</h2>
+</section><section id="sec-lempel-ziv-coding" class="slide level2" data-number="2"><h2>
+<span class="header-section-number">2</span> Lempel–Ziv coding</h2>
 <!-- No slidebreak here: the heading shares its slide with the def-lempel-ziv-parsing div. -->
 <div id="def-lempel-ziv-parsing" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 2 (Incremental parsing)</strong></span> Let <span class="math inline">\(x = (x_1, \ldots, x_n)\)</span> be a message of symbols. The <strong>incremental parsing</strong> of <span class="math inline">\(x\)</span> cuts it into consecutive <em>phrases</em>, reading from the left: each phrase is the shortest string that is not an earlier phrase.</p>
 <p>Every phrase is therefore an earlier phrase, or the empty string, followed by one new symbol. The last phrase may be cut short by the end of the message, in which case it repeats an earlier phrase.</p>
 </div>
-</section>
-<section class="slide level2">
-
-<div id="exm-lempel-ziv-parsing" class="theorem example">
+</section><section class="slide level2"><div id="exm-lempel-ziv-parsing" class="theorem example">
 <p><span class="theorem-title"><strong>Example 2 (The incremental parsing of a short message)</strong></span> &nbsp;</p>
 <!-- no-figure: the example is a list of phrases -->
 <p>The code below follows <a href="#/def-lempel-ziv-parsing" class="quarto-xref">Definition&nbsp;2</a> for the message <span class="math inline">\(\text{aabababbabbbab}\)</span>. It prints the phrases in order, then the number of symbols left over at the end.</p>
 <div class="cell">
-<details class="code-fold">
-<summary>[Code]</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a aria-label="1"></a>message_text <span class="ot">&lt;-</span> <span class="st">"aabababbabbbab"</span></span>
+<details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a aria-label="1"></a>message_text <span class="ot">&lt;-</span> <span class="st">"aabababbabbbab"</span></span>
 <span id="cb3-2"><a aria-label="2"></a>symbols <span class="ot">&lt;-</span> <span class="fu">strsplit</span>(message_text, <span class="st">""</span>)[[<span class="dv">1</span>]]</span>
 <span id="cb3-3"><a aria-label="3"></a>phrases <span class="ot">&lt;-</span> <span class="fu">character</span>(<span class="dv">0</span>)</span>
 <span id="cb3-4"><a aria-label="4"></a>current <span class="ot">&lt;-</span> <span class="st">""</span></span>
@@ -487,39 +453,28 @@
 </div>
 <p>The message has <span class="math inline">\(14\)</span> symbols, and the parsing cuts it into <span class="math inline">\(7\)</span> phrases with none left over.</p>
 </div>
-</section>
-<section class="slide level2">
-
-<div id="def-lempel-ziv-code" class="theorem definition">
+</section><section class="slide level2"><div id="def-lempel-ziv-code" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 3 (Lempel–Ziv code)</strong></span> Let <span class="math inline">\(x\)</span> be a message, and let <span class="math inline">\(c(n)\)</span> be the number of phrases in its <a href="#/def-lempel-ziv-parsing">incremental parsing</a>. The <strong>Lempel–Ziv code</strong> of <span class="math inline">\(x\)</span> writes each phrase as a pair: the position of the earlier phrase that it extends, with position <span class="math inline">\(0\)</span> for the empty string, and the one new symbol.</p>
 <p>The code writes each position in <span class="math inline">\({\mathopen{}\left\lceil\log_2 c(n)\right\rceil\mathclose{}}\)</span> <a href="./entropy.html#def-bit">bits</a> of its own. The code needs no table of phrases to decode: a decoder that reads the pairs in order rebuilds each phrase from the earlier ones. The decoder does need <span class="math inline">\(c(n)\)</span> to know the width of each position, so the encoder sends <span class="math inline">\(c(n)\)</span> first.</p>
 </div>
-</section>
-<section class="slide level2">
-
-<div id="exm-lempel-ziv-code" class="theorem example">
+</section><section class="slide level2"><div id="exm-lempel-ziv-code" class="theorem example">
 <p><span class="theorem-title"><strong>Example 3 (The Lempel–Ziv code of a short message)</strong></span> &nbsp;</p>
 <!-- no-figure: the example is a table of pairs -->
 <p>The code below follows <a href="#/def-lempel-ziv-code" class="quarto-xref">Definition&nbsp;3</a> for the phrases of <a href="#/exm-lempel-ziv-parsing" class="quarto-xref">Example&nbsp;2</a>. It prints each phrase with its pair, then the number of phrases and the length in <a href="./entropy.html#def-bit">bits</a> of the code.</p>
 <div class="cell">
-<details class="code-fold">
-<summary>[Code]</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a aria-label="1"></a>phrase_length <span class="ot">&lt;-</span> <span class="fu">nchar</span>(phrases)</span>
+<details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a aria-label="1"></a>phrase_length <span class="ot">&lt;-</span> <span class="fu">nchar</span>(phrases)</span>
 <span id="cb4-2"><a aria-label="2"></a>prefixes <span class="ot">&lt;-</span> <span class="fu">substr</span>(phrases, <span class="dv">1</span>, phrase_length <span class="sc">-</span> <span class="dv">1</span>)</span>
 <span id="cb4-3"><a aria-label="3"></a>positions <span class="ot">&lt;-</span> <span class="fu">match</span>(prefixes, <span class="fu">c</span>(<span class="st">""</span>, phrases)) <span class="sc">-</span> <span class="dv">1</span></span>
 <span id="cb4-4"><a aria-label="4"></a>new_symbols <span class="ot">&lt;-</span> <span class="fu">substr</span>(phrases, phrase_length, phrase_length)</span>
 <span id="cb4-5"><a aria-label="5"></a><span class="fu">data.frame</span>(<span class="at">phrase =</span> phrases, <span class="at">position =</span> positions, <span class="at">symbol =</span> new_symbols)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</details>
-<div class="cell-output-display">
+</details><div class="cell-output-display">
 <div data-pagedtable="false">
   <script data-pagedtable-source="" type="application/json">
 {"columns":[{"label":["phrase"],"name":[1],"type":["chr"],"align":["left"]},{"label":["position"],"name":[2],"type":["dbl"],"align":["right"]},{"label":["symbol"],"name":[3],"type":["chr"],"align":["left"]}],"data":[{"1":"a","2":"0","3":"a"},{"1":"ab","2":"1","3":"b"},{"1":"aba","2":"2","3":"a"},{"1":"b","2":"0","3":"b"},{"1":"ba","2":"4","3":"a"},{"1":"bb","2":"4","3":"b"},{"1":"bab","2":"5","3":"b"}],"options":{"columns":{"min":{},"max":[10]},"rows":{"min":[10],"max":[10]},"pages":{}}}
   </script>
 </div>
 </div>
-<details class="code-fold">
-<summary>[Code]</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a aria-label="1"></a>n_phrases <span class="ot">&lt;-</span> <span class="fu">length</span>(phrases)</span>
+<details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a aria-label="1"></a>n_phrases <span class="ot">&lt;-</span> <span class="fu">length</span>(phrases)</span>
 <span id="cb5-2"><a aria-label="2"></a>position_bits <span class="ot">&lt;-</span> <span class="fu">ceiling</span>(<span class="fu">log2</span>(n_phrases))</span>
 <span id="cb5-3"><a aria-label="3"></a>code_bits <span class="ot">&lt;-</span> n_phrases <span class="sc">*</span> (position_bits <span class="sc">+</span> <span class="dv">1</span>)</span>
 <span id="cb5-4"><a aria-label="4"></a><span class="fu">c</span>(<span class="at">phrases =</span> n_phrases, <span class="at">code_bits =</span> code_bits)</span>
@@ -529,25 +484,17 @@
 </div>
 <p>Each position takes <span class="math inline">\(3\)</span> bits, and the code adds one more bit for each new symbol, so the code has <span class="math inline">\(28\)</span> bits. That is more than the <span class="math inline">\(14\)</span> bits of the message itself, so a message this short is too short for the code to save anything.</p>
 </div>
-</section>
-<section class="slide level2">
-
-<div id="thm-lempel-ziv-optimality" class="theorem">
+</section><section class="slide level2"><div id="thm-lempel-ziv-optimality" class="theorem">
 <p><span class="theorem-title"><strong>Theorem 3 (The Lempel–Ziv code reaches the entropy)</strong></span> Let <span class="math inline">\(X_1, X_2, \ldots\)</span> be <a href="https://morrison-lab.github.io/pds/independence.html#def-indpt">independent</a> copies of a <a href="https://morrison-lab.github.io/pds/random-variables.html#def-discrete-rv">discrete random variable</a> <span class="math inline">\(X\)</span> that takes a finite number of values, and let <span class="math inline">\({\mathbb{H}\mathopen{}\left(X\right)\mathclose{}}\)</span> be its <a href="https://morrison-lab.github.io/pds/expectation.html#def-entropy">entropy</a> with base-2 <a href="https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm">logarithms</a>. Let <span class="math inline">\({\ell\mathopen{}\left(x\right)\mathclose{}}\)</span> be the number of <a href="./entropy.html#def-bit">bits</a> that the <a href="#/def-lempel-ziv-code">Lempel–Ziv code</a> uses for the message <span class="math inline">\(x = (X_1, \ldots, X_n)\)</span>. Then with <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability">probability</a> one,</p>
 <p><span id="eq-lempel-ziv-optimality"><span class="math display">\[\lim_{n \to \infty} \frac{{\ell\mathopen{}\left(x\right)\mathclose{}}}{n} = {\mathbb{H}\mathopen{}\left(X\right)\mathclose{}}. \tag{4}\]</span></span></p>
 </div>
 <div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span><span class="citation" data-cites="cover2006elements">Cover and Thomas (<a href="#/references" role="doc-biblioref" onclick="">2006, sec. 13.5</a>)</span> prove this for more general sources than this one. The proof is not reproduced here.</p>
 </div>
-</section>
-<section class="slide level2">
-
-<div id="rem-lempel-ziv-source" class="proof remark">
+</section><section class="slide level2"><div id="rem-lempel-ziv-source" class="proof remark">
 <p><span class="proof-title"><em>Remark 2</em> (Where the Lempel–Ziv code comes from). </span><span class="citation" data-cites="cover2006elements">Cover and Thomas (<a href="#/references" role="doc-biblioref" onclick="">2006, sec. 13.4</a>)</span> describe the <a href="#/def-lempel-ziv-parsing">incremental parsing</a> of this code, and a second form of the code that points back into the message instead. The code needs no knowledge of the <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability">probabilities</a>, yet <a href="#/thm-lempel-ziv-optimality" class="quarto-xref">Theorem&nbsp;3</a> shows that it still reaches the <a href="https://morrison-lab.github.io/pds/expectation.html#def-entropy">entropy</a>.</p>
 </div>
-</section>
-<section id="references" class="slide level2 unnumbered smaller scrollable">
-<h2>References</h2>
+</section><section id="references" class="slide level2 unnumbered smaller scrollable"><h2>References</h2>
 <div id="refs" class="references csl-bib-body hanging-indent" role="list">
 <div id="ref-cover2006elements" class="csl-entry" role="listitem">
 Cover, Thomas M., and Joy A. Thomas. 2006. <em>Elements of Information Theory</em>. 2nd ed. Wiley-Interscience. <a href="https://doi.org/10.1002/047174882X">https://doi.org/10.1002/047174882X</a>.
@@ -828,9 +775,7 @@ window.addEventListener("load", function () {
   revealEquationHashTarget();
 });
 window.addEventListener("hashchange", revealEquationHashTarget);
-</script>
-
-<script>
+</script><script>
 (function () {
   var css = [
     "#revealjs-html-link {",
@@ -944,33 +889,15 @@ window.addEventListener("hashchange", revealEquationHashTarget);
     initRevealJsHtmlLink();
   }
 })();
-</script>
-
-</section>
-    </div>
+</script></section>
+</div>
   <div class="quarto-auto-generated-content" style="display: none;">
 <div class="footer footer-default">
 
 </div>
 </div></div>
 
-  <script>window.backupDefine = window.define; window.define = undefined;</script>
-  <script src="site_libs/revealjs/dist/reveal.js"></script>
-  <!-- reveal.js plugins -->
-  <script src="site_libs/revealjs/plugin/quarto-line-highlight/line-highlight.js"></script>
-  <script src="site_libs/revealjs/plugin/pdf-export/pdfexport.js"></script>
-  <script src="site_libs/revealjs/plugin/reveal-menu/menu.js"></script>
-  <script src="site_libs/revealjs/plugin/reveal-menu/quarto-menu.js"></script>
-  <script src="site_libs/revealjs/plugin/quarto-support/support.js"></script>
-  
-
-  <script src="site_libs/revealjs/plugin/notes/notes.js"></script>
-  <script src="site_libs/revealjs/plugin/search/search.js"></script>
-  <script src="site_libs/revealjs/plugin/zoom/zoom.js"></script>
-  <script src="site_libs/revealjs/plugin/math/math.js"></script>
-  <script>window.define = window.backupDefine; window.backupDefine = undefined;</script>
-
-  <script>
+  <script>window.backupDefine = window.define; window.define = undefined;</script><script src="site_libs/revealjs/dist/reveal.js"></script><!-- reveal.js plugins --><script src="site_libs/revealjs/plugin/quarto-line-highlight/line-highlight.js"></script><script src="site_libs/revealjs/plugin/pdf-export/pdfexport.js"></script><script src="site_libs/revealjs/plugin/reveal-menu/menu.js"></script><script src="site_libs/revealjs/plugin/reveal-menu/quarto-menu.js"></script><script src="site_libs/revealjs/plugin/quarto-support/support.js"></script><script src="site_libs/revealjs/plugin/notes/notes.js"></script><script src="site_libs/revealjs/plugin/search/search.js"></script><script src="site_libs/revealjs/plugin/zoom/zoom.js"></script><script src="site_libs/revealjs/plugin/math/math.js"></script><script>window.define = window.backupDefine; window.backupDefine = undefined;</script><script>
 
       // Full list of configuration options available at:
       // https://revealjs.com/config/
@@ -1161,8 +1088,7 @@ window.addEventListener("hashchange", revealEquationHashTarget);
           RevealZoom
         ]
       });
-    </script>
-    <script>
+    </script><script>
     // Put each folded code cell inside the tab it belongs to.
     // Quarto hoists the `details.code-fold` of a cross-referenced figure out of the figure,
     // so an R and a Python tab end up with their folds stacked above the whole figure.
@@ -1206,8 +1132,7 @@ window.addEventListener("hashchange", revealEquationHashTarget);
         panes[index].insertBefore(fold, panes[index].firstChild);
       });
     });
-    </script>
-    <script id="quarto-html-after-body" type="application/javascript">
+    </script><script id="quarto-html-after-body" type="application/javascript">
       window.document.addEventListener("DOMContentLoaded", function (event) {
         const tabsets =  window.document.querySelectorAll(".panel-tabset-tabby")
         tabsets.forEach(function(tabset) {
@@ -1438,6 +1363,6 @@ window.addEventListener("hashchange", revealEquationHashTarget);
         }
       });
       </script>
-    
+
 
 </body></html>

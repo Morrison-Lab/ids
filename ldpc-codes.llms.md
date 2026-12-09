@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-07 13:14:33 (PST)
+Last modified: 2026-12-09 13:22:54 (PST)
 
 A [linear code](error-correcting-codes.llms.md#def-linear-code) is described by a [parity-check matrix](error-correcting-codes.llms.md#def-linear-code). When it has few ones, each check involves only a few positions of the word.
 
@@ -32,7 +32,7 @@ A [linear code](error-correcting-codes.llms.md#def-linear-code) is described by 
 >
 > Show code
 >
-> ``` r
+> ``` downlit
 > pairs <- t(combn(4, 2))
 > H <- sapply(seq_len(nrow(pairs)), function(e) as.integer(1:4 %in% pairs[e, ]))
 > H
@@ -71,7 +71,7 @@ A [linear code](error-correcting-codes.llms.md#def-linear-code) is described by 
 >
 > Show code
 >
-> ``` r
+> ``` downlit
 > 1 - 2 / 3
 > #> [1] 0.3333333
 > log2(8) / 6
@@ -98,7 +98,7 @@ A [linear code](error-correcting-codes.llms.md#def-linear-code) is described by 
 >
 > Show code
 >
-> ``` r
+> ``` downlit
 > apply(H, 2, function(column) which(column == 1))
 > #>      [,1] [,2] [,3] [,4] [,5] [,6]
 > #> [1,]    1    1    1    2    2    3
@@ -123,7 +123,7 @@ A [linear code](error-correcting-codes.llms.md#def-linear-code) is described by 
 >
 > Show code
 >
-> ``` r
+> ``` downlit
 > y <- c(1, 0, 0, 0, 0, 0)
 > for (step in 1:3) {
 >   syndrome <- as.vector(H %*% y) %% 2
