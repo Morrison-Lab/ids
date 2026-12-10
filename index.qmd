@@ -95,17 +95,21 @@ so these notes link to them and do not reuse their text.
 Two courses in the catalog of Western Washington University
 build on, or apply, the tools in these notes:
 
-- [M/CS 478, *Fundamentals of Cryptography*](https://faculty.sarkara.wwu.edu/478(Fall2024)syll.pdf)
+- [M/CS 478, *Fundamentals of Cryptography*](https://faculty.sarkara.wwu.edu/478%28Fall2024%29syll.pdf)
   (4 credits) is an introduction to mathematical cryptography.
   It covers classical cryptosystems, the RSA and ElGamal cryptosystems,
   Diffie-Hellman key exchange, digital signature schemes,
   and an introduction to complexity theory.
   The link goes to the Fall 2024 syllabus.
 - [EECE 565, *Signal Estimation and Detection*](https://morrison-lab.github.io/swc/course/EECE-565.html)
-  (4 credits) covers minimum variance unbiased estimators and the Cramér-Rao lower bound,
-  maximum likelihood and Bayesian estimation,
+  (4 credits) covers [minimum](https://morrison-lab.github.io/mds/algebra-basics.html#def-minimum)
+  [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance)
+  [unbiased estimators](https://morrison-lab.github.io/sds/estimation.html#def-unbiased)
+  and the Cramér-Rao [lower bound](https://morrison-lab.github.io/mds/algebra-sums.html#def-lower-bound),
+  [maximum likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle) and Bayesian estimation,
   Kalman filtering,
-  and hypothesis testing with generalized likelihood ratio tests.
+  and hypothesis testing with generalized
+  [likelihood ratio tests](https://morrison-lab.github.io/sds/intro-MLEs.html#def-lrt-stat).
 
 ## Further reading {.unnumbered}
 
