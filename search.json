@@ -472,6 +472,13 @@
     "text": "Where to read about the planned topics\nStanford’s information theory courses cover many of the planned topics above, and they publish their course pages:\n\nEE 276, Information Theory (Tsachy Weissman) covers entropy and mutual information, the asymptotic equipartition property, prefix codes and Huffman codes, channel capacity and the channel coding theorem, and lossy compression. Its reading page lists books and the founding papers of the field.\nEE 274, Data Compression, Theory and Applications covers entropy coding and how tools such as gzip and bzip2 work, then lossy coding of pictures and video.\nStats 311/EE 377, Information Theory and Statistics (John Duchi) applies these tools to statistics and machine learning. It covers:\n\nKL divergence and other divergences\nthe data processing inequality\nconcentration inequalities and PAC-Bayes bounds\ndifferential privacy\nlower bounds on estimation error, by the methods of Le Cam, Fano and Assouad\nproper loss functions and calibration\n\nIts textbook, Duchi’s Information Theory, Learning, and Statistics, is a draft that Cambridge University Press lets him keep free online before publication.\n\nThe courses’ own notes, slides and textbook draft carry no license, so these notes link to them and do not reuse their text."
   },
   {
+    "objectID": "index.html#related-courses-at-western-washington-university",
+    "href": "index.html#related-courses-at-western-washington-university",
+    "title": "Information Theory for Data Science",
+    "section": "Related courses at Western Washington University",
+    "text": "Related courses at Western Washington University\nTwo courses in the catalog of Western Washington University cover neighboring topics:\n\nM/CS 478, Fundamentals of Cryptography (Fall 2024 syllabus) (4 credits) is an introduction to mathematical cryptography. It covers classical cryptosystems, the RSA and ElGamal cryptosystems, Diffie-Hellman key exchange, digital signature schemes, and an introduction to complexity theory.\nEECE 565, Signal Estimation and Detection (4 credits) covers minimum variance unbiased estimators and the Cramér-Rao lower bound, maximum likelihood and Bayesian estimation, Kalman filtering, and hypothesis testing with generalized likelihood ratio tests."
+  },
+  {
     "objectID": "index.html#further-reading",
     "href": "index.html#further-reading",
     "title": "Information Theory for Data Science",

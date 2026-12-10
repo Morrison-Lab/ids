@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-09 13:32:05 (PST)
+Last modified: 2026-12-10 01:31:51 (PST)
 
 ## Welcome
 
@@ -46,6 +46,13 @@ Stanford’s information theory courses cover many of the planned topics above, 
   Its textbook, Duchi’s *Information Theory, Learning, and Statistics*, is a draft that Cambridge University Press lets him keep [free online](https://web.stanford.edu/~jduchi/projects/Duchi27.pdf) before publication.
 
 The courses’ own notes, slides and textbook draft carry no license, so these notes link to them and do not reuse their text.
+
+## Related courses at Western Washington University
+
+Two courses in the catalog of Western Washington University cover neighboring topics:
+
+- [M/CS 478, *Fundamentals of Cryptography* (Fall 2024 syllabus)](https://faculty.sarkara.wwu.edu/478%28Fall2024%29syll.pdf) (4 credits) is an introduction to mathematical cryptography. It covers classical cryptosystems, the RSA and ElGamal cryptosystems, Diffie-Hellman key exchange, digital signature schemes, and an introduction to complexity theory.
+- [EECE 565, *Signal Estimation and Detection*](https://morrison-lab.github.io/swc/course/EECE-565.html) (4 credits) covers [minimum](https://morrison-lab.github.io/mds/algebra-basics.html#def-minimum) [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) [unbiased estimators](https://morrison-lab.github.io/sds/estimation.html#def-unbiased) and the Cramér-Rao [lower bound](https://morrison-lab.github.io/mds/algebra-convexity.html#def-lower-bound), [maximum likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle) and Bayesian estimation, Kalman filtering, and hypothesis testing with generalized [likelihood ratio tests](https://morrison-lab.github.io/sds/intro-MLEs.html#def-lrt-stat).
 
 ## Further reading
 
