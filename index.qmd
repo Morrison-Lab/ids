@@ -104,7 +104,7 @@ cover neighboring topics:
   (4 credits) covers [minimum](https://morrison-lab.github.io/mds/algebra-basics.html#def-minimum)
   [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance)
   [unbiased estimators](https://morrison-lab.github.io/sds/estimation.html#def-unbiased)
-  and the Cramér-Rao [lower bound](https://morrison-lab.github.io/mds/algebra-sums.html#def-lower-bound),
+  and the Cramér-Rao [lower bound](https://morrison-lab.github.io/mds/algebra-convexity.html#def-lower-bound),
   [maximum likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle) and Bayesian estimation,
   Kalman filtering,
   and hypothesis testing with generalized
