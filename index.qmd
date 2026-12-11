@@ -114,6 +114,10 @@ cover neighboring topics:
 
 - Dave's [review of MacKay's *Information Theory, Inference, and Learning Algorithms*](https://dfd.github.io/mackay-itila/) (2024)
   describes how the book connects compression, noisy-channel coding and neural networks.
+- David MacKay's [*Information Theory, Pattern Recognition, and Neural Networks* lecture playlist](https://www.youtube.com/playlist?list=PLruBu5BI5n4aFpG32iMbdWoRVAA-Vcso6)
+  (University of Cambridge, YouTube)
+  has sixteen lectures covering the core of his book
+  [@mackay2003information].
 
 ## Using these notes in another site {.unnumbered}
 
