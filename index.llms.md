@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-10 01:31:51 (PST)
+Last modified: 2026-12-10 16:05:33 (PST)
 
 ## Welcome
 
@@ -57,6 +57,7 @@ Two courses in the catalog of Western Washington University cover neighboring to
 ## Further reading
 
 - Dave’s [review of MacKay’s *Information Theory, Inference, and Learning Algorithms*](https://dfd.github.io/mackay-itila/) (2024) describes how the book connects compression, noisy-channel coding and neural networks.
+- David MacKay’s [*Information Theory, Pattern Recognition, and Neural Networks* lecture playlist](https://www.youtube.com/playlist?list=PLruBu5BI5n4aFpG32iMbdWoRVAA-Vcso6) (University of Cambridge, YouTube) has sixteen lectures covering the core of his book ([MacKay 2003](#ref-mackay2003information)).
 
 ## Using these notes in another site
 
@@ -65,3 +66,7 @@ Course sites link to these pages by URL; they do not include this repository as 
 Quarto resolves `@id` cross-references only within one rendered page, so a host site that links to a result here uses an explicit link to the page and anchor.
 
 Back to top
+
+## References
+
+MacKay, David J. C. 2003. *Information Theory, Inference, and Learning Algorithms*. Cambridge University Press.

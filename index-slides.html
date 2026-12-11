@@ -34,7 +34,26 @@
       margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
       vertical-align: middle;
     }
-  </style>
+    /* CSS for citations */
+    div.csl-bib-body { }
+    div.csl-entry {
+      clear: both;
+    }
+    .hanging-indent div.csl-entry {
+      margin-left:2em;
+      text-indent:-2em;
+    }
+    div.csl-left-margin {
+      min-width:2em;
+      float:left;
+    }
+    div.csl-right-inline {
+      margin-left:2em;
+      padding-left:1em;
+    }
+    div.csl-indent {
+      margin-left: 2em;
+    }  </style>
   <link rel="stylesheet" href="site_libs/revealjs/dist/theme/quarto-2f864dea3a88ad6a30a035ab8c618cbd.css">
   <link href="site_libs/revealjs/plugin/quarto-line-highlight/line-highlight.css" rel="stylesheet">
   <link href="site_libs/revealjs/plugin/reveal-menu/menu.css" rel="stylesheet">
@@ -245,7 +264,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-10 01:31:51 (PST)</p>
+  <p class="date">Last modified: 2026-12-10 16:05:33 (PST)</p>
 </section>
 <section id="welcome" class="slide level2 unnumbered">
 <h2>Welcome</h2>
@@ -297,9 +316,10 @@
 <h2>Further reading</h2>
 <ul>
 <li>Dave’s <a href="https://dfd.github.io/mackay-itila/">review of MacKay’s <em>Information Theory, Inference, and Learning Algorithms</em></a> (2024) describes how the book connects compression, noisy-channel coding and neural networks.</li>
+<li>David MacKay’s <a href="https://www.youtube.com/playlist?list=PLruBu5BI5n4aFpG32iMbdWoRVAA-Vcso6"><em>Information Theory, Pattern Recognition, and Neural Networks</em> lecture playlist</a> (University of Cambridge, YouTube) has sixteen lectures covering the core of his book <span class="citation" data-cites="mackay2003information">(<a href="#/using-these-notes-in-another-site" role="doc-biblioref" onclick="">MacKay 2003</a>)</span>.</li>
 </ul>
 </section>
-<section id="using-these-notes-in-another-site" class="slide level2 unnumbered">
+<section id="using-these-notes-in-another-site" class="slide level2 unnumbered smaller scrollable">
 <h2>Using these notes in another site</h2>
 <p>Course sites link to these pages by URL; they do not include this repository as a git submodule. A host site that keeps a copy of this repository at its root, named <code>ids</code>, can still include fragments with paths that start with <code>ids/</code>. This site includes its own fragments the same way, through a <code>ids</code> symlink that points at the repository root.</p>
 <p>Quarto resolves <code>@id</code> cross-references only within one rendered page, so a host site that links to a result here uses an explicit link to the page and anchor.</p>
@@ -696,6 +716,11 @@ window.addEventListener("hashchange", revealEquationHashTarget);
 })();
 </script>
 
+<div id="refs" class="references csl-bib-body hanging-indent" role="list">
+<div id="ref-mackay2003information" class="csl-entry" role="listitem">
+MacKay, David J. C. 2003. <em>Information Theory, Inference, and Learning Algorithms</em>. Cambridge University Press.
+</div>
+</div>
 </section>
     </div>
   <div class="quarto-auto-generated-content" style="display: none;">

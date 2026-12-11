@@ -483,7 +483,7 @@
     "href": "index.html#further-reading",
     "title": "Information Theory for Data Science",
     "section": "Further reading",
-    "text": "Further reading\n\nDave’s review of MacKay’s Information Theory, Inference, and Learning Algorithms (2024) describes how the book connects compression, noisy-channel coding and neural networks."
+    "text": "Further reading\n\nDave’s review of MacKay’s Information Theory, Inference, and Learning Algorithms (2024) describes how the book connects compression, noisy-channel coding and neural networks.\nDavid MacKay’s Information Theory, Pattern Recognition, and Neural Networks lecture playlist (University of Cambridge, YouTube) has sixteen lectures covering the core of his book (MacKay 2003)."
   },
   {
     "objectID": "index.html#using-these-notes-in-another-site",
