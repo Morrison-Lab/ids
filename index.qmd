@@ -51,8 +51,8 @@ The planned topics still to come are:
 [*Probability for Data Science*](https://morrison-lab.github.io/pds/expectation.html#sec-entropy);
 pages here link to those definitions rather than repeating them.
 Computational complexity has its own library,
-[*Computational Complexity for Data Science*](https://morrison-lab.github.io/ccds/).
-[Kolmogorov complexity](https://morrison-lab.github.io/ccds/kolmogorov-complexity.html),
+[*Algorithmic Computability and Complexity*](https://morrison-lab.github.io/acc/).
+[Kolmogorov complexity](https://morrison-lab.github.io/acc/kolmogorov-complexity.html),
 which relates the shortest description of a single string
 to [Shannon entropy](https://morrison-lab.github.io/pds/expectation.html#def-entropy), is covered there.
 
