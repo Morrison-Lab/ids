@@ -79,6 +79,14 @@ in *[Probability for Data Science](https://morrison-lab.github.io/pds/)*.
 
 {{< slidebreak >}}
 
+{{< include ids/_subfiles/_def-hartley.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include ids/_subfiles/_exm-digit-hartleys.qmd >}}
+
+{{< slidebreak >}}
+
 {{< include ids/_subfiles/_rem-bits-nats.qmd >}}
 
 {{< slidebreak >}}

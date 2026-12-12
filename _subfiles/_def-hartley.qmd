@@ -1,0 +1,24 @@
+:::{#def-hartley}
+#### Hartley (ban, dit)
+
+A **hartley** (symbol Hart) [@iec80000132008], also called a **ban** or a **dit** (decimal digit), is the unit of information
+when the [logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm) in [surprisal](#def-surprisal),
+and in every quantity built from it, has base $10$.
+
+One hartley is the surprisal of a [value](https://morrison-lab.github.io/pds/random-variables.html#def-realization) with [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $1/10$:
+for a value $x$ of a [discrete random variable](https://morrison-lab.github.io/pds/random-variables.html#def-discrete-rv) $X$,
+
+$$
+\begin{aligned}
+\surprisalf{x} = 1 \text{ hartley}
+&\iff \log_{10} \rarityf{x} = 1\\
+&\iff \rarityf{x} = 10\\
+&\iff \P(X=x) = \tfrac{1}{10}.
+\end{aligned}
+$$ {#eq-hartley}
+
+In words, a hartley is the surprisal of the [outcome](https://morrison-lab.github.io/pds/probability-basics.html#def-experiment-outcome) of one trial
+whose ten [outcomes](https://morrison-lab.github.io/pds/probability-basics.html#def-experiment-outcome) are equally likely,
+such as one decimal digit drawn [uniformly at random](https://morrison-lab.github.io/pds/random-variables.html#def-uniform).
+
+:::
