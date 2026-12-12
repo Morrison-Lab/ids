@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-11 16:24:13 (PST)
+Last modified: 2026-12-12 02:55:28 (PST)
 
 ## Welcome
 
@@ -43,7 +43,7 @@ Stanford’s information theory courses cover many of the planned topics above, 
   - [lower bounds](https://morrison-lab.github.io/mds/algebra-sums.html#def-lower-bound) on [estimation error](https://morrison-lab.github.io/sds/estimation.html#def-estimation-error), by the methods of Le Cam, Fano and Assouad
   - proper [loss functions](https://morrison-lab.github.io/pds/expectation.html#def-loss-function) and calibration
 
-  Its textbook, Duchi’s *Information Theory, Learning, and Statistics*, is a draft that Cambridge University Press lets him keep [free online](https://web.stanford.edu/~jduchi/projects/Duchi27.pdf) before publication.
+  Its textbook, Duchi’s *Information Theory, Learning, and Statistics*, is a draft that Cambridge University Press lets him keep [free online](https://web.stanford.edu/~jduchi/projects/Duchi27.pdf) before publication. An earlier version, Duchi’s *Lecture Notes on Statistics and Information Theory* (2023), is still [online at the course’s site](https://web.stanford.edu/class/stats311/lecture-notes.pdf).
 
 The courses’ own notes, slides and textbook draft carry no license, so these notes link to them and do not reuse their text.
 
