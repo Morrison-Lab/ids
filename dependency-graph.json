@@ -210,6 +210,15 @@
    "external": false
   },
   {
+   "id": "ids/entropy#def-hartley",
+   "site": "ids",
+   "page": "entropy",
+   "div": "def-hartley",
+   "kind": "def",
+   "title": "Hartley (ban, dit)",
+   "external": false
+  },
+  {
    "id": "ids/entropy#def-information-gain",
    "site": "ids",
    "page": "entropy",
@@ -2027,6 +2036,30 @@
   [
    "ids/entropy#def-entropy-given-value",
    "pds/expectation#def-expectation"
+  ],
+  [
+   "ids/entropy#def-hartley",
+   "mds/algebra-exponentials#def-logarithm"
+  ],
+  [
+   "ids/entropy#def-hartley",
+   "pds/probability-basics#def-experiment-outcome"
+  ],
+  [
+   "ids/entropy#def-hartley",
+   "pds/probability-basics#def-probability"
+  ],
+  [
+   "ids/entropy#def-hartley",
+   "pds/random-variables#def-discrete-rv"
+  ],
+  [
+   "ids/entropy#def-hartley",
+   "pds/random-variables#def-realization"
+  ],
+  [
+   "ids/entropy#def-hartley",
+   "pds/random-variables#def-uniform"
   ],
   [
    "ids/entropy#def-information-gain",
