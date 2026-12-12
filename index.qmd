@@ -86,6 +86,8 @@ and they publish their course pages:
   Its textbook, Duchi's *Information Theory, Learning, and Statistics*,
   is a draft that Cambridge University Press lets him keep
   [free online](https://web.stanford.edu/~jduchi/projects/Duchi27.pdf) before publication.
+  An earlier version, Duchi's *Lecture Notes on Statistics and Information Theory* (2023),
+  is still [online at the course's site](https://web.stanford.edu/class/stats311/lecture-notes.pdf).
 
 The courses' own notes, slides and textbook draft carry no license,
 so these notes link to them and do not reuse their text.
